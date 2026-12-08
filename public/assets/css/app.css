@@ -301,6 +301,7 @@ textarea.salah { border-color: var(--bahaya-kuat); }
 /* ---------- chip, hasil, kosong ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 9px 14px; font: inherit; font-size: var(--fs-3); color: var(--tinta-2); background: var(--kertas); border: 1px solid var(--garis); border-radius: var(--r-pil); cursor: pointer; transition: background var(--cepat), border-color var(--cepat); }
+.chips button .jml { margin-left: 2px; font-size: var(--fs-1); font-weight: 600; opacity: .7; font-variant-numeric: tabular-nums; }
 .chips button .ikon { width: 15px; height: 15px; flex: none; }
 .chips button:hover { background: var(--sorot); border-color: var(--bidang-kuat); }
 .chips button.on { font-weight: 600; color: #fff; background: var(--biru-navy); border-color: var(--biru-navy); }
