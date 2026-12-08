@@ -1,10 +1,13 @@
-/* Pesanan & riwayat — dipakai pesan.html dan riwayat.html (body[data-status]). */
+/* Pesanan Saya — satu halaman untuk pesanan berjalan, selesai, dan dibatalkan.
+   Tab dipilih lewat chip; ?tab=selesai|batal membuka tab lain (riwayat.html mengalihkan ke sini). */
 
 const AMBIL = { ambil: "Ambil di Tempat", antar: "Antar ke Alamat" };
-const mode = document.body.dataset.status || "";
-let status = "";
+const TAB = { "": "Berjalan", Selesai: "Selesai", Dibatalkan: "Dibatalkan" };
+const KOSONG = { "": "Belum ada pesanan berjalan.", Selesai: "Belum ada pesanan selesai.", Dibatalkan: "Tidak ada pesanan yang dibatalkan." };
+const tabDari = (o) => (aktif(o) ? "" : o.status);
+let tab = { selesai: "Selesai", batal: "Dibatalkan" }[new URLSearchParams(location.search).get("tab")] || "";
 
-const tampil = (o) => (mode === "Selesai" ? !aktif(o) : aktif(o));
+const tampil = (o) => tabDari(o) === tab;
 const pesanan = () => pesananku();   /* sudah terurut terbaru dulu dari server */
 
 const baris = (o) => {
@@ -81,13 +84,11 @@ const rincian = (o) => {
 };
 
 function daftar() {
-  const hasil = pesanan().filter((o) => tampil(o) && (!status || o.status === status));
+  const hasil = pesanan().filter(tampil);
   /* layar lebar: rincian pesanan teratas langsung terbuka di samping */
   if (lebar.matches && hasil.length && !hasil.some((o) => o.id === dibuka) && !new URLSearchParams(location.search).get("id")) setTimeout(() => buka(hasil[0].id));
   isi("list", hasil.length ? hasil.map(baris).join("")
-    : status
-      ? pesanKosong("receipt", `Belum ada pesanan berstatus ${status}.`)
-      : pesanKosong("receipt", "Belum ada pesanan di sini.", ["cari.html", "Mulai belanja"]));
+    : pesanKosong("receipt", KOSONG[tab], tab ? null : ["cari.html", "Mulai belanja"]));
   if (!hasil.length && dibuka) tutupRincian();
   tandaiBaris();
 }
@@ -179,12 +180,18 @@ function perbarui(baru) {
   if (i >= 0) db.pesanan[i] = baru; else db.pesanan.unshift(baru);
 }
 
-if (el("chips")) {
-  /* semua tahap berjalan tampil walau sedang kosong, masing-masing dengan ikonnya */
-  const tahap = ALUR.filter((s) => s !== "Selesai");
-  chipSaring("chips", [["", "Semua"], ...tahap.map((s) => [s, `${ikonStatus(s)}${s}`])],
-    (v) => { status = v; daftar(); }, status);
-}
+/* ?id= dari pesanan yang sudah selesai/dibatalkan: buka tab tempat pesanan itu berada */
+const idAwal = +new URLSearchParams(location.search).get("id");
+const oAwal = idAwal && pesananku().find((x) => x.id === idAwal);
+if (oAwal) tab = tabDari(oAwal);
+
+/* tab status: jumlah pesanan ikut tampil agar pembeli tahu isi tiap tab */
+const labelTab = (v) => {
+  const n = pesanan().filter((o) => tabDari(o) === v).length;
+  return `${TAB[v]}${n ? ` <span class="jml">${n}</span>` : ""}`;
+};
+chipSaring("chips", Object.keys(TAB).map((v) => [v, labelTab(v)]),
+  (v) => { tab = v; if (dibuka) tutupRincian(); daftar(); }, tab);
 
 el("list").addEventListener("click", (e) => {
   const b = e.target.closest(".row");

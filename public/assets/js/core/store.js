@@ -10,12 +10,11 @@ const folderIni = (location.pathname.match(/\/(user|staff|admin|toko)\//) || [])
 const halamanBersama = folderIni === "toko";
 let peran = halamanBersama ? null : FOLDER[folderIni] || "pembeli";
 /* pages a guest (no account) may open: browse, search, and product/shelf location */
-const HALAMAN_TAMU = ["index.html", "cari.html", "produk.html", "checkout.html", "pesan.html", "riwayat.html"];
+const HALAMAN_TAMU = ["index.html", "cari.html", "produk.html", "checkout.html", "pesan.html"];
 /* guest-visible pages that only show a "log in first" prompt instead of their content */
 const AJAKAN_MASUK = {
   "checkout.html": "Masuk dulu untuk memakai keranjang.",
   "pesan.html": "Masuk dulu untuk melihat pesanan Anda.",
-  "riwayat.html": "Masuk dulu untuk melihat riwayat.",
 };
 const halamanIni = () => location.pathname.split("/").pop() || "index.html";
 /* login link that brings the buyer back to the current page afterwards */
@@ -108,8 +107,7 @@ const MENU = {
       ["shopping-cart", "Keranjang", "checkout.html", `<b class="badge" id="jmlKeranjang"></b>`, "Keranjang"]
     ]],
     ["Pesanan", [
-      ["clipboard-list", "Pesanan Saya", "pesan.html", `<b class="badge" id="jmlPesan"></b>`, "Pesanan"],
-      ["history", "Riwayat", "riwayat.html", "", "Riwayat"]
+      ["clipboard-list", "Pesanan Saya", "pesan.html", `<b class="badge" id="jmlPesan"></b>`, "Pesanan"]
     ]]
   ],
   /* staff/admin links point across folders: shared pages live in toko/ */
