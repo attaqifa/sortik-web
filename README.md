@@ -162,8 +162,9 @@ Checkout ──► stok dicadangkan ──► konfirmasi bayar ──► Menungg
 ├── public/                  Frontend (satu-satunya folder yang disajikan web server)
 │   ├── auth/                Masuk dan daftar
 │   ├── user/                Halaman pembeli
-│   ├── staff/               Halaman staff
-│   ├── admin/               Halaman admin
+│   ├── staff/               Beranda staff
+│   ├── admin/               Beranda, pengguna, dan pengaturan (khusus admin)
+│   ├── toko/                Halaman bersama staff & admin (teks per peran lewat [data-peran])
 │   └── assets/              CSS, JS, gambar
 │       └── js/core/         Klien API, state tampilan, komponen UI
 ├── backend/

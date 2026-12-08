@@ -1,7 +1,7 @@
 /* Keuangan — ringkasan uang toko:
    pendapatan dihitung dari pesanan yang sudah lunas, piutang dari yang belum,
-   dan pengeluaran dicatat manual oleh admin. Dipakai bersama
-   staff/keuangan.html (hanya lihat) dan admin/keuangan.html (bisa mencatat). */
+   dan pengeluaran dicatat manual oleh admin. Halaman
+   toko/keuangan.html dipakai bersama: staff hanya lihat, admin bisa mencatat. */
 
 const pengeluaran = () => db.keuangan.pengeluaran || [];
 const totalKeluar = () => pengeluaran().reduce((n, x) => n + (+x.jumlah || 0), 0);

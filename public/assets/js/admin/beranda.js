@@ -14,10 +14,10 @@ const pendapatanBulanIni = lunas.filter((o) => tanggalBayar(o).startsWith(kunciB
 /* each count appears once, as a card that opens the matching page or list;
    low stock uses the same limit as the menu badge: 3 units or fewer (incl. sold out) */
 isi("stats", [
-  ["trending-up", "Pendapatan bulan ini", rp(pendapatanBulanIni), "keuangan.html", true],
-  ["clipboard-check", "Menunggu konfirmasi", nTunggu(), "pesanan.html?status=Menunggu"],
+  ["trending-up", "Pendapatan bulan ini", rp(pendapatanBulanIni), "../toko/keuangan.html", true],
+  ["clipboard-check", "Menunggu konfirmasi", nTunggu(), "../toko/pesanan.html?status=Menunggu"],
   ["clock", "Belum dibayar", belum.length, "#belum"],
-  ["triangle-alert", "Stok menipis/habis", db.produk.filter((p) => p.stok <= 3).length, "produk.html"],
+  ["triangle-alert", "Stok menipis/habis", db.produk.filter((p) => p.stok <= 3).length, "../toko/produk.html"],
   ["user-round", "Pengguna aktif", db.pengguna.filter((u) => u.status === "aktif").length, "pengguna.html"]
 ].map(([ikon, label, nilai, href, kecil]) =>
   `<a href="${href}"><span class="ikon" data-lucide="${ikon}"></span><b${kecil ? ' class="kecil"' : ""}>${nilai}</b><span>${label}</span></a>`).join(""));
@@ -98,7 +98,7 @@ isi("laris", Object.entries(terjual).sort((a, b) => b[1] - a[1]).slice(0, 5).map
 
 isi("belum", belum.length ? [...belum].sort((a, b) => b.tanggal.localeCompare(a.tanggal)).map((o) => {
   const p = produkById(o.items[0].produk);
-  return `<a class="row" href="pesanan.html">
+  return `<a class="row" href="../toko/pesanan.html">
     <div class="thumb">${fotoHTML(p)}</div>
     <div><b>${esc(p.nama || "-")}${o.items.length > 1 ? ` + ${o.items.length - 1} produk` : ""}</b><span>${kodePesanan(o)} · ${tglID(o.tanggal)} · ${esc(o.pembeli || "-")} · ${esc(o.bayar)}</span></div>
     <em class="wait">${rp(nilaiPesanan(o))}</em>

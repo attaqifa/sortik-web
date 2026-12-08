@@ -10,14 +10,14 @@ const terbaru = (daftar) => [...daftar].sort((a, b) => b.dibuat.localeCompare(a.
 
 /* each count appears once, as a card that opens the matching filtered list */
 isi("stats", [
-  ["clipboard-check", "Menunggu konfirmasi", jalan.filter((o) => o.status === "Menunggu").length, "pesanan.html?status=Menunggu"],
-  ["clock", "Belum dibayar", belumBayar.length, "pesanan.html?status=belum"],
+  ["clipboard-check", "Menunggu konfirmasi", jalan.filter((o) => o.status === "Menunggu").length, "../toko/pesanan.html?status=Menunggu"],
+  ["clock", "Belum dibayar", belumBayar.length, "../toko/pesanan.html?status=belum"],
   ["triangle-alert", "Stok menipis/habis", tipis.length, "#tipis"]
 ].map(([ikon, label, nilai, href]) => `<a href="${href}"><span class="ikon" data-lucide="${ikon}"></span><b>${nilai}</b><span>${label}</span></a>`).join(""));
 
 const kartuPesanan = (o) => {
   const p = produkById(o.items[0].produk);
-  return `<a class="row" href="pesanan.html">
+  return `<a class="row" href="../toko/pesanan.html">
     <div class="thumb">${fotoHTML(p)}</div>
     <div><b>${esc(p.nama || "-")}${o.items.length > 1 ? ` + ${o.items.length - 1} produk` : ""}</b><span>${kodePesanan(o)} · ${esc(o.pembeli || "-")} · ${esc(o.bayar)}</span>${tagBayar(o)}</div>
     ${tagStatus(o.status)}
@@ -26,7 +26,7 @@ const kartuPesanan = (o) => {
 isi("tindak", terbaru(jalan).map(kartuPesanan).join("")
   || pesanKosong("clipboard-check", "Semua beres — tidak ada pesanan berjalan."));
 
-isi("tipis", tipis.length ? tipis.map((p) => `<a class="row" href="produk.html?id=${p.id}">
+isi("tipis", tipis.length ? tipis.map((p) => `<a class="row" href="../toko/produk.html?id=${p.id}">
   <div class="thumb">${fotoHTML(p)}</div>
   <div><b>${esc(p.nama)}</b><span>${esc(kat(p))} · Rak ${esc(labelRak(p.rak))} · ${rp(p.harga)}</span></div>
   <em class="${p.stok ? "wait" : "done"}">stok ${p.stok}</em>
