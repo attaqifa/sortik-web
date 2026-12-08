@@ -688,8 +688,9 @@ a.pcard:focus-visible { outline: 2px solid var(--biru); }
 #serupaWrap .grid { margin-top: 14px; }
 
 /* ---------- aksi detail pesanan ---------- */
-.aksipesan { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
-.aksipesan .primary { width: auto; margin-top: 0; min-width: 170px; padding: 12px 20px; }
+.aksipesan { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin-top: 18px; }
+.aksipesan > * { flex: 1 1 0; min-width: 150px; text-align: center; justify-content: center; }
+.aksipesan .primary { width: auto; margin-top: 0; min-width: 150px; padding: 12px 20px; }
 .aksipesan .btn { padding: 12px 16px; font-size: var(--fs-4); }
 
 
