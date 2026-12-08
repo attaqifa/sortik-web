@@ -48,7 +48,9 @@
       </div>
     </section>
 
-    <p class="note">Lupa atau mau ganti kata sandi? Minta admin toko untuk menggantinya.</p>
+    <!-- teks per peran: elemen [data-peran] yang tidak cocok disembunyikan store.js -->
+    <p class="note" data-peran="admin" hidden>Kata sandi akun bisa diganti lewat menu <a href="../admin/pengguna.html">Pengguna</a>.</p>
+    <p class="note" data-peran="staff" hidden>Lupa atau mau ganti kata sandi? Minta admin toko untuk menggantinya.</p>
   </main>
 
 </div>

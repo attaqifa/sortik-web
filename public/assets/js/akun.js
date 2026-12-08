@@ -1,5 +1,5 @@
 /* Akun — profil dan foto. Dipakai pembeli, staff, dan admin
-   (halaman akun.html di masing-masing folder; peran menentukan detail).
+   (user/akun.html untuk pembeli, toko/akun.html untuk staff & admin).
    Perubahan hanya menyangkut AKUN PRIBADI: nama/telepon/alamat disimpan lewat
    PATCH /saya, foto profil lewat POST /saya/avatar. */
 

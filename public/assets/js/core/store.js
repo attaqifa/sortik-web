@@ -4,7 +4,11 @@
 const PERAN = { pembeli: "Pembeli", staff: "Staff Toko", admin: "Admin Toko" };
 const FOLDER = { user: "pembeli", staff: "staff", admin: "admin" };
 const TUJUAN_PERAN = { pembeli: "../user/index.html", staff: "../staff/index.html", admin: "../admin/index.html" };
-const peran = FOLDER[(location.pathname.match(/\/(user|staff|admin)\//) || [])[1]] || "pembeli";
+const folderIni = (location.pathname.match(/\/(user|staff|admin|toko)\//) || [])[1];
+/* toko/ holds pages shared by staff and admin: the role is unknown (null) until the
+   signed-in profile is loaded, and page text differs per role via [data-peran] */
+const halamanBersama = folderIni === "toko";
+let peran = halamanBersama ? null : FOLDER[folderIni] || "pembeli";
 /* pages a guest (no account) may open: browse, search, and product/shelf location */
 const HALAMAN_TAMU = ["index.html", "cari.html", "produk.html", "checkout.html", "pesan.html", "riwayat.html"];
 /* guest-visible pages that only show a "log in first" prompt instead of their content */
@@ -46,6 +50,10 @@ async function muatData() {
   }
   if (saya.error) throw new Error(saya.error);
   const profil = saya.data.user;
+  if (halamanBersama && (profil.role === "staff" || profil.role === "admin")) {
+    peran = profil.role;
+    document.querySelectorAll("main [data-peran]").forEach((e) => { e.hidden = e.dataset.peran !== peran; });
+  }
   if (profil.role !== peran) {
     location.replace(TUJUAN_PERAN[profil.role] || TUJUAN_PERAN.pembeli);
     throw new Error("Peran akun tidak sesuai halaman.");
@@ -104,37 +112,43 @@ const MENU = {
       ["history", "Riwayat", "riwayat.html", "", "Riwayat"]
     ]]
   ],
+  /* staff/admin links point across folders: shared pages live in toko/ */
   staff: [
     ["Operasional", [
-      ["house", "Beranda", "index.html", "", "Beranda"],
-      ["warehouse", "Tata Rak", "rak.html", "", "Rak"],
-      ["package", "Kelola Barang", "produk.html", badgeStok, "Barang"]
+      ["house", "Beranda", "../staff/index.html", "", "Beranda"],
+      ["warehouse", "Tata Rak", "../toko/rak.html", "", "Rak"],
+      ["package", "Kelola Barang", "../toko/produk.html", badgeStok, "Barang"]
     ]],
     ["Penjualan", [
-      ["clipboard-check", "Kelola Pesanan", "pesanan.html", badgeAntrean, "Pesanan"],
-      ["wallet", "Keuangan", "keuangan.html", "", "Keuangan"]
+      ["clipboard-check", "Kelola Pesanan", "../toko/pesanan.html", badgeAntrean, "Pesanan"],
+      ["wallet", "Keuangan", "../toko/keuangan.html", "", "Keuangan"]
     ]]
   ],
   admin: [
     ["Operasional", [
-      ["house", "Beranda", "index.html", "", "Beranda"],
-      ["warehouse", "Tata Rak", "rak.html", "", "Rak"],
-      ["package", "Kelola Barang", "produk.html", badgeStok, "Barang"]
+      ["house", "Beranda", "../admin/index.html", "", "Beranda"],
+      ["warehouse", "Tata Rak", "../toko/rak.html", "", "Rak"],
+      ["package", "Kelola Barang", "../toko/produk.html", badgeStok, "Barang"]
     ]],
     ["Penjualan", [
-      ["clipboard-check", "Kelola Pesanan", "pesanan.html", badgeAntrean, "Pesanan"],
-      ["wallet", "Keuangan", "keuangan.html", "", "Keuangan"]
+      ["clipboard-check", "Kelola Pesanan", "../toko/pesanan.html", badgeAntrean, "Pesanan"],
+      ["wallet", "Keuangan", "../toko/keuangan.html", "", "Keuangan"]
     ]],
     ["Administrasi", [
-      ["users", "Kelola Pengguna", "pengguna.html", "", "Pengguna"],
-      ["settings", "Pengaturan Toko", "pengaturan.html", "", "Pengaturan"]
+      ["users", "Kelola Pengguna", "../admin/pengguna.html", "", "Pengguna"],
+      ["settings", "Pengaturan Toko", "../admin/pengaturan.html", "", "Pengaturan"]
     ]]
   ]
 };
 /* bar bawah HP hanya muat 5 tab: menu di luar daftar ini masuk lembar "Lainnya".
    Staff cukup 5 menu, jadi semuanya tampil langsung tanpa "Lainnya". */
 const MENU_UTAMA = {
-  admin: ["index.html", "pesanan.html", "produk.html", "rak.html"]
+  admin: ["../admin/index.html", "../toko/pesanan.html", "../toko/produk.html", "../toko/rak.html"]
+};
+/* menu link points at the current page (hrefs may be relative or cross-folder) */
+const halamanAktif = (href) => {
+  const jalur = (p) => p.replace(/\/$/, "/index.html");
+  return jalur(new URL(href, location.href).pathname) === jalur(location.pathname);
 };
 
 const LUCIDE = "../assets/vendor/lucide.min.js";
@@ -151,23 +165,26 @@ function gambarSidebar() {
   const berkas = location.pathname.split("/").pop() || "index.html";
   const akun = db.akun || { nama: "Memuat…", role: peran };
   const tamu = db.akun && db.akun.id == null;
-  const tautanProfil = (html) => `<a class="profil" href="${tamu ? keMasuk() : "akun.html"}" title="${tamu ? "Masuk atau daftar" : "Akun saya"}">${html}</a>`;
+  const halamanAkun = peran === "pembeli" ? "akun.html" : "../toko/akun.html";
+  const tautanProfil = (html) => `<a class="profil" href="${tamu ? keMasuk() : halamanAkun}" title="${tamu ? "Masuk atau daftar" : "Akun saya"}">${html}</a>`;
+  /* shared toko/ page before the profile loads: no menu yet */
+  const menu = MENU[peran] || [];
   const utama = MENU_UTAMA[peran];
-  const lain = utama ? MENU[peran].flatMap(([, item]) => item).filter(([, , href]) => !utama.includes(href)) : [];
+  const lain = utama ? menu.flatMap(([, item]) => item).filter(([, , href]) => !utama.includes(href)) : [];
   /* peran di <body>: pembeli mendapat bar atas bergaya toko di layar lebar */
-  document.body.dataset.peran = peran;
+  if (peran) document.body.dataset.peran = peran;
   /* kotak cari cepat di bar atas pembeli (halaman Cari sudah punya kolomnya sendiri) */
   const cariCepat = peran === "pembeli" && berkas !== "cari.html"
     ? `<form class="caribar" action="cari.html" method="get" role="search"><span class="ikon" data-lucide="search"></span><input type="search" name="q" placeholder="Cari produk atau kode rak…" aria-label="Cari produk"></form>`
     : "";
-  isi("side", `<a class="logo" href="index.html">
+  isi("side", `<a class="logo" href="${TUJUAN_PERAN[peran] || "index.html"}">
   <img src="${db.toko.logo ? urlGambar(db.toko.logo) : "../assets/img/SortikLogo.jpeg"}" alt="Logo toko" width="34"><span class="namatoko"><b>${esc(db.toko.nama || "SORTIK")}</b><i>SORTIK</i></span>
 </a>
-<nav>${MENU[peran].map(([grup, item]) => `<div class="navgrup"><span class="navjudul">${grup}</span>${item.map(([ikon, label, href, ekstra = "", singkat = label]) =>
-    `<a class="${[href === berkas && "on", utama && !utama.includes(href) && "sekunder"].filter(Boolean).join(" ")}" href="${href}"${href === berkas ? ' aria-current="page"' : ""}><span class="ikon" data-lucide="${ikon}"></span><span class="lengkap">${label}</span><span class="pendek">${singkat}</span> ${ekstra}</a>`).join("")}</div>`).join("")}
-${lain.length ? `<button type="button" class="lainnya${lain.some(([, , href]) => href === berkas) ? " on" : ""}" id="tombolLainnya" aria-expanded="false" aria-controls="lembarLainnya"><span class="ikon" data-lucide="layout-grid"></span><span class="pendek">Lainnya</span></button>
+<nav>${menu.map(([grup, item]) => `<div class="navgrup"><span class="navjudul">${grup}</span>${item.map(([ikon, label, href, ekstra = "", singkat = label]) =>
+    `<a class="${[halamanAktif(href) && "on", utama && !utama.includes(href) && "sekunder"].filter(Boolean).join(" ")}" href="${href}"${halamanAktif(href) ? ' aria-current="page"' : ""}><span class="ikon" data-lucide="${ikon}"></span><span class="lengkap">${label}</span><span class="pendek">${singkat}</span> ${ekstra}</a>`).join("")}</div>`).join("")}
+${lain.length ? `<button type="button" class="lainnya${lain.some(([, , href]) => halamanAktif(href)) ? " on" : ""}" id="tombolLainnya" aria-expanded="false" aria-controls="lembarLainnya"><span class="ikon" data-lucide="layout-grid"></span><span class="pendek">Lainnya</span></button>
 <div class="lembar" id="lembarLainnya" hidden><span class="navjudul">Menu lainnya</span>${lain.map(([ikon, label, href]) =>
-    `<a${href === berkas ? ' class="on" aria-current="page"' : ""} href="${href}"><span class="ikon" data-lucide="${ikon}"></span><span>${label}</span></a>`).join("")}</div>` : ""}</nav>
+    `<a${halamanAktif(href) ? ' class="on" aria-current="page"' : ""} href="${href}"><span class="ikon" data-lucide="${ikon}"></span><span>${label}</span></a>`).join("")}</div>` : ""}</nav>
 ${cariCepat}
 <div class="me">${tautanProfil(`<div class="avatar">${avatarHTML(akun)}</div><div class="siapa"><b>${esc(akun.nama)}</b><span>${tamu ? "Belum masuk" : labelPeran(akun.role)}</span></div>`)}
 ${tamu
@@ -199,7 +216,7 @@ function pantauPesananMasuk() {
     <div class="sr-only" role="status"></div>
     <aside class="bubble-pesanan" aria-label="Notifikasi pesanan masuk" hidden>
       <span class="ikon" data-lucide="bell-ring" aria-hidden="true"></span>
-      <div><b></b><a href="pesanan.html?status=Menunggu">Lihat antrean pesanan</a></div>
+      <div><b></b><a href="../toko/pesanan.html?status=Menunggu">Lihat antrean pesanan</a></div>
       <button type="button" aria-label="Tutup notifikasi pesanan"><span class="ikon" data-lucide="x"></span></button>
     </aside>`;
   document.body.append(wadah);
