@@ -189,40 +189,43 @@ el("cetak").onclick = () => {
   const lebar = pdf.internal.pageSize.getWidth();
   const pendapatan = totalPendapatan();
   const keluar = totalKeluar();
-  const biru = [34, 66, 107];
+  const hitam = [0, 0, 0];
+  const abu = [90, 90, 90];
 
-  pdf.setTextColor(...biru).setFont("helvetica", "bold").setFontSize(11).text(db.toko.nama || "SORTIK", 14, 16);
-  pdf.setTextColor(23, 32, 44).setFontSize(20).text("Laporan Keuangan", 14, 25);
-  pdf.setTextColor(68, 76, 88).setFont("helvetica", "normal").setFontSize(9).text(`Seluruh periode · Dibuat ${tglID(hariIni())}`, 14, 31);
-  pdf.setDrawColor(...biru).setLineWidth(0.6).line(14, 34, lebar - 14, 34);
+  /* plain black-and-white layout: no colored fills, thin rules only */
+  pdf.setTextColor(...hitam).setFont("helvetica", "bold").setFontSize(14).text(`Laporan Keuangan — ${db.toko.nama || "SORTIK"}`, 14, 18);
+  pdf.setTextColor(...abu).setFont("helvetica", "normal").setFontSize(9).text(`Seluruh periode · Dibuat ${tglID(hariIni())}`, 14, 24);
 
-  const gaya = { theme: "grid", styles: { fontSize: 9, cellPadding: 2, lineColor: [212, 221, 232], textColor: [23, 32, 44] }, headStyles: { fillColor: biru, textColor: 255 }, margin: { left: 14, right: 14 } };
+  const garis = [200, 200, 200];
+  const gaya = { theme: "plain", styles: { fontSize: 9, cellPadding: 1.8, textColor: hitam, lineColor: garis, lineWidth: { bottom: 0.1 } },
+    headStyles: { fontStyle: "bold", lineColor: hitam, lineWidth: { bottom: 0.3 } }, margin: { left: 14, right: 14 } };
   const kanan = { halign: "right" };
-  const bagian = (judul, y) => pdf.setTextColor(23, 32, 44).setFont("helvetica", "bold").setFontSize(12).text(judul, 14, y);
+  const judulKanan = (t) => ({ content: t, styles: kanan });   /* header aligned with its numbers */
+  const bagian = (judul, y) => pdf.setTextColor(...hitam).setFont("helvetica", "bold").setFontSize(10).text(judul, 14, y);
 
-  bagian("Ringkasan", 42);
-  pdf.autoTable({ ...gaya, startY: 45,
+  bagian("Ringkasan", 34);
+  pdf.autoTable({ ...gaya, startY: 36,
     head: [["Pendapatan", "Piutang", "Pengeluaran", "Laba bersih"]],
     body: [[rupiah(pendapatan), rupiah(totalPiutang()), rupiah(keluar), rupiah(pendapatan - keluar)]] });
 
-  bagian("Arus Kas 6 Bulan Terakhir", pdf.lastAutoTable.finalY + 10);
-  pdf.autoTable({ ...gaya, startY: pdf.lastAutoTable.finalY + 13,
-    head: [["Bulan", "Pendapatan", "Pengeluaran", "Laba bersih"]],
+  bagian("Arus Kas 6 Bulan Terakhir", pdf.lastAutoTable.finalY + 9);
+  pdf.autoTable({ ...gaya, startY: pdf.lastAutoTable.finalY + 11,
+    head: [["Bulan", judulKanan("Pendapatan"), judulKanan("Pengeluaran"), judulKanan("Laba bersih")]],
     body: ringkasanBulanan().map((b) => [`${b.label} ${b.tahun}`, rupiah(b.p), rupiah(b.k), rupiah(b.p - b.k)]),
     columnStyles: { 1: kanan, 2: kanan, 3: kanan } });
-  pdf.setTextColor(68, 76, 88).setFont("helvetica", "normal").setFontSize(8)
+  pdf.setTextColor(...abu).setFont("helvetica", "normal").setFontSize(8)
     .text("Tanggal pesanan digunakan jika tanggal pembayaran tidak tercatat.", 14, pdf.lastAutoTable.finalY + 5);
 
-  bagian("Rincian Arus Kas", pdf.lastAutoTable.finalY + 14);
+  bagian("Rincian Arus Kas", pdf.lastAutoTable.finalY + 13);
   const kas = arusKas();
-  pdf.autoTable({ ...gaya, startY: pdf.lastAutoTable.finalY + 17,
-    head: [["Tanggal", "Keterangan", "Kategori", "Jumlah"]],
+  pdf.autoTable({ ...gaya, startY: pdf.lastAutoTable.finalY + 15,
+    head: [["Tanggal", "Keterangan", "Kategori", judulKanan("Jumlah")]],
     body: kas.length ? kas.map((a) => [tglID(a.tanggal), a.keterangan, a.kategori, `${a.masuk ? "+" : "-"} ${rupiah(a.jumlah)}`]) : [[{ content: "Belum ada transaksi arus kas.", colSpan: 4 }]],
     columnStyles: { 0: { cellWidth: 30 }, 2: { cellWidth: 32 }, 3: { ...kanan, cellWidth: 36 } } });
 
   const n = pdf.getNumberOfPages();
   for (let i = 1; i <= n; i++) {
-    pdf.setPage(i).setTextColor(68, 76, 88).setFont("helvetica", "normal").setFontSize(8)
+    pdf.setPage(i).setTextColor(...abu).setFont("helvetica", "normal").setFontSize(8)
       .text(`${i} / ${n}`, lebar - 14, 290, { align: "right" });
   }
   pdf.save(`laporan-keuangan-sortik-${hariIni()}.pdf`);
