@@ -1,18 +1,39 @@
-/* Beranda pembeli — sapaan + cari, pesanan berjalan, kategori, diskon, dan produk baru. */
+/* Beranda pembeli — etalase depan, pesanan berjalan, kategori, diskon, dan produk baru. */
 
-/* ---------- sapaan + kolom cari ---------- */
+/* ---------- etalase depan: sapaan + nama toko + produk unggulan ---------- */
+const adaStok = db.produk.filter((p) => p.stok > 0)
+  .sort((a, b) => b.terjual - a.terjual || b.id - a.id);
+/* satu sorotan tetap (bukan banner berputar): diskon terbesar, kalau tidak ada → terlaris;
+   wajib punya foto. Produk diskon lain sudah tampil di etalase "Sedang diskon". */
+const sorotan = [...adaStok.filter((p) => p.diskon > 0).sort((a, b) => b.diskon - a.diskon), ...adaStok.filter((p) => !p.diskon)]
+  .find((p) => galeriProduk(p)[0]);
+
 const tamu = db.akun.id == null;
-const jam = db.toko.jam ? ` · Buka ${esc(db.toko.jam)}` : "";
+
+/* popular shortcuts under the search box: categories with the most products in stock */
+const populer = db.kategori
+  .map((k) => [k, adaStok.filter((p) => p.kategori === k.id).length])
+  .filter(([, n]) => n).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => k);
 
 isi("hero", `<div class="heroTeks">
-  <h2>${tamu ? `Cari barang di ${esc(db.toko.nama || "toko ini")}` : `Halo, ${esc(db.akun.nama.split(" ")[0])}`}</h2>
-  <p>Ketik nama barangnya, harga, stok, dan raknya langsung muncul.${jam}</p>
+  <h2>Cari barangnya,<br>langsung tahu <span>raknya</span>.</h2>
+  <p>${tamu ? "" : `Halo, <b>${esc(db.akun.nama.split(" ")[0])}</b>! `}${tamu ? "Ketik nama barangnya. Harga, stok, dan raknya langsung muncul." : "Mau cari apa hari ini?"}</p>
   <form class="herocari" action="cari.html" method="get" role="search">
     <span class="ikon" data-lucide="search"></span>
     <input type="search" name="q" placeholder="Cari HP, laptop, earphone…" aria-label="Cari barang" autocomplete="off">
     <button type="submit">Cari</button>
   </form>
-</div>`);
+  <div class="herosaran">
+    ${populer.map((k) => `<a href="cari.html?kat=${encodeURIComponent(k.id)}">${esc(k.nama)}</a>`).join("")}
+  </div>
+  <div class="herofakta">
+    <span><span class="ikon" data-lucide="clock"></span>${esc(db.toko.jam || "Buka setiap hari")}</span>
+  </div>
+</div>
+${sorotan ? `<a class="heroBanner" href="produk.html?id=${sorotan.id}" title="Lihat ${esc(sorotan.nama)}">
+  <img src="${urlGambar(galeriProduk(sorotan)[0])}" alt="${esc(sorotan.nama)}">
+  <div class="heroTag"><span>${sorotan.diskon ? `Diskon ${sorotan.diskon}%` : "Pilihan toko"}</span><b>${esc(sorotan.nama)}</b><em>${rp(hargaJual(sorotan))}${sorotan.diskon ? ` <s>${rp(sorotan.harga)}</s>` : ""}</em></div>
+</a>` : ""}`);
 
 /* ---------- pengunjung: ajakan buat akun gratis ---------- */
 el("tamuWrap").hidden = !tamu;
