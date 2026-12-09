@@ -17,7 +17,7 @@ isi("stats", [
 
 const kartuPesanan = (o) => {
   const p = produkById(o.items[0].produk);
-  return `<a class="row" href="../toko/pesanan.html">
+  return `<a class="row" href="../toko/pesanan.html?id=${o.id}">
     <div class="thumb">${fotoHTML(p)}</div>
     <div><b>${esc(p.nama || "-")}${o.items.length > 1 ? ` + ${o.items.length - 1} produk` : ""}</b><span>${kodePesanan(o)} · ${esc(o.pembeli || "-")} · ${esc(o.bayar)}</span>${tagBayar(o)}</div>
     ${tagStatus(o.status)}
@@ -29,7 +29,7 @@ isi("tindak", terbaru(jalan).map(kartuPesanan).join("")
 isi("tipis", tipis.length ? tipis.map((p) => `<a class="row" href="../toko/produk.html?id=${p.id}">
   <div class="thumb">${fotoHTML(p)}</div>
   <div><b>${esc(p.nama)}</b><span>${esc(kat(p))} · Rak ${esc(labelRak(p.rak))} · ${rp(p.harga)}</span></div>
-  <em class="${p.stok ? "wait" : "done"}">stok ${p.stok}</em>
+  <em class="${p.stok ? "wait" : "batal"}">${p.stok ? `stok ${p.stok}` : "Habis"}</em>
 </a>`).join("") : pesanKosong("package", "Semua stok di atas 3 unit."));
 
 const hitung = {};

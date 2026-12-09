@@ -161,7 +161,7 @@ function gambarSidebar() {
   const side = el("side");
   if (!side) return;
   const berkas = location.pathname.split("/").pop() || "index.html";
-  const akun = db.akun || { nama: "Memuat…", role: peran };
+  const akun = db.akun || {};
   const tamu = db.akun && db.akun.id == null;
   const halamanAkun = peran === "pembeli" ? "akun.html" : "../toko/akun.html";
   const tautanProfil = (html) => `<a class="profil" href="${tamu ? keMasuk() : halamanAkun}" title="${tamu ? "Masuk atau daftar" : "Akun saya"}">${html}</a>`;
@@ -184,10 +184,13 @@ ${lain.length ? `<button type="button" class="lainnya${lain.some(([, , href]) =>
 <div class="lembar" id="lembarLainnya" hidden><span class="navjudul">Menu lainnya</span>${lain.map(([ikon, label, href]) =>
     `<a${halamanAktif(href) ? ' class="on" aria-current="page"' : ""} href="${href}"><span class="ikon" data-lucide="${ikon}"></span><span>${label}</span></a>`).join("")}</div>` : ""}</nav>
 ${cariCepat}
-<div class="me">${tautanProfil(`<div class="avatar">${avatarHTML(akun)}</div><div class="siapa"><b>${esc(akun.nama)}</b><span>${tamu ? "Belum masuk" : labelPeran(akun.role)}</span></div>`)}
+${!db.akun
+    /* profil belum termuat: kerangka netral, bukan inisial "M" dari "Memuat…" */
+    ? `<div class="me kerangka" aria-busy="true"><span class="profil"><span class="avatar"></span><span class="siapa"><b></b><span></span></span></span><span class="sr-only">Memuat profil…</span></div>`
+    : `<div class="me">${tautanProfil(`<div class="avatar">${avatarHTML(akun)}</div><div class="siapa"><b>${esc(akun.nama)}</b><span>${tamu ? "Belum masuk" : labelPeran(akun.role)}</span></div>`)}
 ${tamu
     ? `<a class="keluar" href="${keMasuk()}" title="Masuk"><span class="ikon" data-lucide="log-in"></span><span class="lengkap">Masuk</span></a>`
-    : `<a class="keluar" href="../auth/login.html" title="Keluar"><span class="ikon" data-lucide="log-out"></span><span class="lengkap">Keluar</span></a>`}</div>`);
+    : `<a class="keluar" href="../auth/login.html" title="Keluar"><span class="ikon" data-lucide="log-out"></span><span class="lengkap">Keluar</span></a>`}</div>`}`);
   pasangLainnya();
   /* badge pesanan aktif milik akun ini (menu pembeli) */
   const jmlPesan = el("jmlPesan");
@@ -289,6 +292,24 @@ document.addEventListener("click", (e) => {
   notif(teks, { href: keMasuk(), label: "Masuk" });
 });
 
+/* data gagal dimuat: jelaskan, beri jalan keluar (muat ulang / ke beranda) */
+function tampilGalatMuat(error) {
+  const main = document.querySelector("main");
+  if (!main) return;
+  const beranda = TUJUAN_PERAN[peran] || "index.html";
+  const diBeranda = new URL(beranda, location.href).pathname === location.pathname;
+  const kotak = document.createElement("div");
+  kotak.className = "kosong galat-muat";
+  kotak.setAttribute("role", "alert");
+  kotak.innerHTML = `<span class="ikon" data-lucide="cloud-off"></span>
+  <b>Data belum bisa dimuat</b>
+  <span>${esc((error && error.message) || "Koneksi ke server terputus.")}</span>
+  <div class="aksi"><button class="btn utama" type="button"><span class="ikon" data-lucide="rotate-cw"></span>Muat ulang</button>${diBeranda ? "" : `<a class="btn" href="${beranda}">Ke beranda</a>`}</div>`;
+  kotak.querySelector("button").addEventListener("click", () => location.reload());
+  main.replaceChildren(kotak);
+  gambarIkon();
+}
+
 async function mulaiAplikasi(mulai) {
   gambarSidebar();
   muatLucide();
@@ -301,9 +322,6 @@ async function mulaiAplikasi(mulai) {
     mulai();
   } catch (error) {
     console.error("Gagal memuat data:", error);
-    document.querySelector("main")?.replaceChildren(Object.assign(document.createElement("p"), {
-      className: "kosong",
-      textContent: error.message || "Data gagal dimuat. Muat ulang halaman."
-    }));
+    tampilGalatMuat(error);
   }
 }

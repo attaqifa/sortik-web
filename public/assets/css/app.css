@@ -71,6 +71,11 @@ h1, h2, h3 { font-family: var(--judul); letter-spacing: -.01em; }
 .me .keluar { display: inline-flex; align-items: center; gap: 5px; margin: -12px -12px -12px auto; padding: 12px; border-radius: var(--r-s); font-size: var(--fs-2); font-weight: 600; color: var(--tinta-3); text-decoration: none; transition: color var(--cepat); }
 .me .keluar svg { width: 15px; height: 15px; flex: none; }
 .me .keluar:hover { color: var(--biru); }
+/* kerangka profil selagi akun dimuat */
+.me.kerangka .avatar { background: var(--abu-isi); }
+.me.kerangka b, .me.kerangka .siapa span { display: block; height: 10px; background: var(--abu-isi); border-radius: var(--r-xs); }
+.me.kerangka b { width: 92px; margin-bottom: 6px; }
+.me.kerangka .siapa span { width: 56px; }
 
 /* ---------- konten ---------- */
 main { flex: 1; overflow-y: auto; padding: 28px 32px 48px; background: var(--latar); scrollbar-width: thin; scrollbar-color: var(--bidang) transparent; }
@@ -234,6 +239,11 @@ textarea.salah { border-color: var(--bahaya-kuat); }
 .chips button .ikon { width: 15px; height: 15px; flex: none; }
 .chips button:hover { background: var(--sorot); border-color: var(--bidang-kuat); }
 .chips button.on { font-weight: 600; color: #fff; background: var(--biru-navy); border-color: var(--biru-navy); }
+/* "Status lain…" di ujung deretan chip: tampil seperti chip */
+.chips select { min-height: 40px; padding: 9px 32px 9px 14px; font: inherit; font-size: var(--fs-3); color: var(--tinta-2); background-color: var(--kertas); border: 1px solid var(--garis); border-radius: var(--r-pil); cursor: pointer; }
+.chips select:hover { border-color: var(--bidang-kuat); }
+.chips select.on { font-weight: 600; color: #fff; background-color: var(--biru-navy); border-color: var(--biru-navy); }
+.chips select option { color: var(--tinta); background: var(--kertas); }
 
 .hasil { margin-top: 16px; font-size: var(--fs-3); color: var(--tinta-3); }
 
@@ -244,9 +254,10 @@ textarea.salah { border-color: var(--bahaya-kuat); }
 /* notifikasi (melayang, boleh bayangan) */
 #notif { position: fixed; left: 50%; bottom: 22px; z-index: 40; max-width: calc(100% - 32px); padding: 11px 18px; font-size: var(--fs-3); font-weight: 600; color: #fff; background: var(--biru-navy); border-radius: var(--r-s); box-shadow: var(--melayang); opacity: 0; pointer-events: none; transform: translate(-50%, 8px); transition: opacity .18s, transform .18s; }
 #notif.tampil { opacity: 1; transform: translate(-50%, 0); }
-#notif.tampil a { pointer-events: auto; }
+#notif.tampil a, #notif.tampil button { pointer-events: auto; }
 /* notif bisa memuat tautan aksi (mis. "Lihat Keranjang") */
-#notif a { margin-left: 4px; padding-left: 10px; color: var(--aksen-garis); border-left: 1px solid rgba(255,255,255,.3); }
+#notif a, #notif button { margin-left: 4px; padding-left: 10px; color: var(--aksen-garis); border-left: 1px solid rgba(255,255,255,.3); }
+#notif button { padding-block: 0; padding-right: 0; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; background: none; border-block: 0; border-right: 0; cursor: pointer; }
 .bubble-pesanan:not([hidden]) {
   position: fixed;
   right: 20px;
@@ -280,6 +291,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--biru); outline-
   background-size: 16px 16px; }
 .kosong .ikon { width: 34px; height: 34px; margin-bottom: 2px; color: var(--bidang-kuat); }
 .kosong .btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; }
+/* data gagal dimuat */
+.galat-muat b { font-size: var(--fs-4); color: var(--tinta); }
+.galat-muat .aksi { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+.galat-muat .aksi .btn { margin-top: 0; }
+.galat-muat .btn.utama .ikon { width: 16px; height: 16px; margin: 0; color: inherit; }
 .kosong .btn .ikon { width: 16px; height: 16px; margin: 0; color: inherit; }
 
 /* ---------- kategori ---------- */
@@ -753,6 +769,11 @@ input[type="file"]::file-selector-button:hover { background: var(--abu-isi); bor
 
 /* kelola pesanan: foto barang besar */
 .pesanan .row { grid-template-columns: 88px minmax(0, 1fr) auto; align-items: start; gap: 16px; padding: 16px 8px; }
+/* barang ringkas di antrean: "3 barang · Rak A2", rincian dibuka bila perlu */
+.rincian { margin-top: 2px; }
+.rincian summary { width: fit-content; line-height: 1.9; font-size: var(--fs-2); font-weight: 600; color: var(--tinta-2); cursor: pointer; }
+.rincian summary::marker { color: var(--tinta-4); }
+.rincian[open] summary { margin-bottom: 4px; }
 .pesanan .row .thumb { width: 88px; height: 88px; }
 .pesanan .row .thumb .foto-cadangan { width: 30px; height: 30px; }
 .pesanan .row b { font-size: var(--fs-4); }
