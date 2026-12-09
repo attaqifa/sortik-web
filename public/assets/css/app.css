@@ -274,7 +274,10 @@ textarea.salah { border-color: var(--bahaya-kuat); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--biru); outline-offset: 2px; }
 
 /* papan "belum ada data" */
-.kosong { display: flex; flex-direction: column; align-items: center; gap: 6px; grid-column: 1 / -1; margin: 0; padding: 30px 24px; text-align: center; color: var(--tinta-3); background: var(--sorot); border: 1px dashed var(--bidang); border-radius: var(--r); }
+.kosong { display: flex; flex-direction: column; align-items: center; gap: 6px; grid-column: 1 / -1; margin: 0; padding: 30px 24px; text-align: center; color: var(--tinta-3); border: 1px dashed var(--bidang); border-radius: var(--r);
+  background-color: var(--sorot);
+  background-image: linear-gradient(to right, var(--petak) 1px, transparent 1px), linear-gradient(to bottom, var(--petak) 1px, transparent 1px);
+  background-size: 16px 16px; }
 .kosong .ikon { width: 34px; height: 34px; margin-bottom: 2px; color: var(--bidang-kuat); }
 .kosong .btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; }
 .kosong .btn .ikon { width: 16px; height: 16px; margin: 0; color: inherit; }
@@ -785,8 +788,13 @@ input[type="file"]::file-selector-button:hover { background: var(--abu-isi); bor
 .logo .namatoko i { font-style: normal; font-size: var(--fs-1); font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--tinta-3); white-space: nowrap; }
 
 /* ---------- etalase depan (beranda pembeli) ---------- */
-/* hero = lembar tinta biru tua */
-.hero { position: relative; display: flex; align-items: stretch; gap: 24px; margin-top: 20px; padding: 30px 32px; overflow: hidden; color: #fff; background: var(--biru-navy); border-radius: var(--r); }
+/* hero = lembar cetak biru: tinta biru tua + petak denah samar */
+.hero { position: relative; display: flex; align-items: stretch; gap: 24px; margin-top: 20px; padding: 30px 32px; overflow: hidden; color: #fff; border-radius: var(--r);
+  background-color: var(--biru-navy);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, .055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, .055) 1px, transparent 1px);
+  background-size: 24px 24px; background-position: -1px -1px; }
 .heroTeks { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; flex: 1; min-width: 0; }
 .heroTeks h2 { font-size: clamp(26px, 3vw, 34px); font-weight: 700; line-height: 1.12; letter-spacing: -.025em; }
 .heroTeks p { max-width: 46ch; font-size: var(--fs-3); line-height: 1.6; color: #d3dae6; }
