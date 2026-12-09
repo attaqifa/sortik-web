@@ -34,7 +34,7 @@ if (resetForm) {
     resetForm.hidden = false;
   } else {
     passwordHint.hidden = true;
-    showRecoveryError("Buka tautan reset dari email Anda atau minta tautan baru.");
+    showRecoveryError("Buka tautan reset dari emailmu atau minta tautan baru.");
     requestNewLink.hidden = false;
   }
 }

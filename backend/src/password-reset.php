@@ -11,8 +11,8 @@ function send_password_reset_email(string $apiKey, string $sender, string $email
             'from' => $sender,
             'to' => [$email],
             'subject' => 'Atur ulang kata sandi SORTIK',
-            'text' => "Buka tautan ini untuk mengatur ulang kata sandi akun SORTIK Anda. Tautan berlaku 30 menit dan hanya bisa dipakai sekali.\n\n"
-                . $link . "\n\nAbaikan email ini jika Anda tidak meminta reset kata sandi.",
+            'text' => "Buka tautan ini untuk mengatur ulang kata sandi akun SORTIK-mu. Tautan berlaku 30 menit dan hanya bisa dipakai sekali.\n\n"
+                . $link . "\n\nAbaikan email ini jika kamu tidak meminta reset kata sandi.",
         ], JSON_THROW_ON_ERROR),
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT_MS => 2000,

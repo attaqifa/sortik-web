@@ -14,7 +14,7 @@ const HALAMAN_TAMU = ["index.html", "cari.html", "produk.html", "checkout.html",
 /* guest-visible pages that only show a "log in first" prompt instead of their content */
 const AJAKAN_MASUK = {
   "checkout.html": "Masuk dulu untuk memakai keranjang.",
-  "pesan.html": "Masuk dulu untuk melihat pesanan Anda.",
+  "pesan.html": "Masuk dulu untuk melihat pesananmu.",
 };
 const halamanIni = () => location.pathname.split("/").pop() || "index.html";
 /* login link that brings the buyer back to the current page afterwards */

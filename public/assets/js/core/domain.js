@@ -14,6 +14,8 @@ const hargaJual = (p) => {
 /* pesanan dari server membawa items[{produk,jumlah,harga}], subtotal, total, dan kode */
 const nilaiPesanan = (o) => o.total;
 const kodePesanan = (o) => o.kode;
+/* nama metode bayar untuk tampilan; nilai tersimpan ("Transfer ke admin") tetap dipakai ke server */
+const labelBayar = (v) => (v === "Transfer ke admin" ? "Transfer/QRIS" : v || "-");
 const jumlahItem = (o) => o.items.reduce((n, i) => n + i.jumlah, 0);
 
 /* ---------- status ---------- */

@@ -289,7 +289,7 @@ function pengguna_buat(): void
 function jaga_diri(int $id, ?array $baru, array $saya): void
 {
     if ($id === (int) $saya['id'] && ($baru === null || $baru['role'] !== 'admin' || $baru['status'] !== 'aktif')) {
-        throw new GalatHttp(409, 'Anda tidak bisa menurunkan, menonaktifkan, atau menghapus akun Anda sendiri.');
+        throw new GalatHttp(409, 'Kamu tidak bisa menurunkan, menonaktifkan, atau menghapus akunmu sendiri.');
     }
 }
 /* PUT /api/pengguna/{id} */

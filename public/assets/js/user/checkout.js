@@ -77,7 +77,7 @@ el("buat").onclick = async () => {
   if (tanpaAlamat) return el("alamat").focus();
 
   if (!db.akun.id) {
-    notif("Masuk dulu dengan akun Anda untuk membuat pesanan.");
+    notif("Masuk dulu dengan akunmu untuk membuat pesanan.");
     location.href = keMasuk();
     return;
   }
