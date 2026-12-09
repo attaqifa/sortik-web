@@ -26,6 +26,7 @@
   --tinta-4: #62676f;
   --garis: #e4e0d7;
   --garis-halus: #eeebe4;
+  --petak: rgba(34, 66, 107, .07); /* garis petak denah sebagai motif */
   --bidang: #d5d0c5;
   --sorot: #f8f6f1;
   --latar: #f3f1ec;
