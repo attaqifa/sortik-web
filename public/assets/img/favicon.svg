@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="7 7 50 50" width="50" height="50">
+  <style>.n{fill:#14213d}@media (prefers-color-scheme:dark){.n{fill:#fff}}</style>
+  <path class="n" d="M18 8H27A3 3 0 0 1 30 11V53A3 3 0 0 1 27 56H18A10 10 0 0 1 8 46V18A10 10 0 0 1 18 8Z"/>
+  <path class="n" d="M37 8H46A10 10 0 0 1 56 18V27A3 3 0 0 1 53 30H37A3 3 0 0 1 34 27V11A3 3 0 0 1 37 8Z"/>
+  <path fill="#e2611c" d="M37 34H53A3 3 0 0 1 56 37V46A10 10 0 0 1 46 56H37A3 3 0 0 1 34 53V37A3 3 0 0 1 37 34Z"/>
+</svg>

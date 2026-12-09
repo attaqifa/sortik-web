@@ -810,6 +810,7 @@ input[type="file"]::file-selector-button:hover { background: var(--abu-isi); bor
 .logo .namatoko { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
 .logo .namatoko b { font-size: var(--fs-6); letter-spacing: .3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .logo .namatoko i { font-style: normal; font-size: var(--fs-1); font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--tinta-3); white-space: nowrap; }
+.logo .namatoko .merek { width: auto; height: 10px; margin-top: 4px; border-radius: 0; }
 
 /* ---------- etalase depan (beranda pembeli) ---------- */
 /* hero = lembar cetak biru: tinta biru tua + petak denah samar */
@@ -1065,6 +1066,18 @@ body:has(.herocari) .caribar { display: none !important; }
   body.cetak-qr .qrgambar { width: 11cm; height: 11cm; }
   body.cetak-qr .qrnama { font-size: 32pt; }
   body.cetak-qr .qrinfo p { font-size: 20pt; color: #000; }
+}
+
+/* ---------- layar sentuh: area ketuk minimal 44px ---------- */
+@media (pointer: coarse) {
+  /* tombol ikon kecil: area ketuk diperluas lapisan tak terlihat, tampilan tetap */
+  .bubble-pesanan button, .lightbox figcaption button { position: relative; }
+  .kartu-beli::after, .qty button::after, .bubble-pesanan button::after,
+  .lightbox figcaption button::after, .minifoto .x::after, .sandi .lihat::after { content: ""; position: absolute; inset: -6px; }
+  /* tombol teks: cukup ditinggikan */
+  .chips button, .chips select, .chipstat a, .chartsaring, .rowinfo .btn,
+  .lantaitab .tab, .pilihlantai button { min-height: 44px; }
+  .pilihlantai button { align-items: center; }
 }
 
 /* hormati preferensi animasi sistem */

@@ -8,7 +8,14 @@ const passwordHint = document.getElementById("password-hint");
 const token = location.hash.slice(1);
 
 api.get("/toko").then(({ data }) => {
-  if (data?.nama) document.querySelector(".recovery-brand").textContent = data.nama;
+  if (data?.nama) {
+    const brand = document.querySelector(".recovery-brand");
+    brand.textContent = data.nama;
+    const co = document.createElement("i");
+    co.className = "co";
+    co.append("with", Object.assign(new Image(79, 12), { src: "../assets/img/sortik-logo-white.svg", alt: "SORTIK" }));
+    brand.append(co);
+  }
   const help = document.getElementById("recovery-help");
   const phone = String(data?.wa || "").replace(/\D/g, "");
   if (help && phone) {
