@@ -1067,6 +1067,18 @@ body:has(.herocari) .caribar { display: none !important; }
   body.cetak-qr .qrinfo p { font-size: 20pt; color: #000; }
 }
 
+/* ---------- layar sentuh: area ketuk minimal 44px ---------- */
+@media (pointer: coarse) {
+  /* tombol ikon kecil: area ketuk diperluas lapisan tak terlihat, tampilan tetap */
+  .bubble-pesanan button, .lightbox figcaption button { position: relative; }
+  .kartu-beli::after, .qty button::after, .bubble-pesanan button::after,
+  .lightbox figcaption button::after, .minifoto .x::after, .sandi .lihat::after { content: ""; position: absolute; inset: -6px; }
+  /* tombol teks: cukup ditinggikan */
+  .chips button, .chips select, .chipstat a, .chartsaring, .rowinfo .btn,
+  .lantaitab .tab, .pilihlantai button { min-height: 44px; }
+  .pilihlantai button { align-items: center; }
+}
+
 /* hormati preferensi animasi sistem */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

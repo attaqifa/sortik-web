@@ -183,6 +183,10 @@ h1, h2 { font-family: var(--judul); letter-spacing: -.02em; }
   .manfaat { margin-top: 14px; gap: 8px; }
   .manfaat li { font-size: var(--fs-3); }
 }
+/* HP pendek (mis. 375x667): daftar manfaat disembunyikan agar tombol Masuk tetap di layar pertama */
+@media (max-width: 900px) and (max-height: 760px) {
+  .manfaat { display: none; }
+}
 
 /* hormati preferensi animasi sistem */
 @media (prefers-reduced-motion: reduce) {
