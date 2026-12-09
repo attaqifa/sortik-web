@@ -135,12 +135,16 @@ function notif(teks, aksi) {
   if (!t) {
     t = document.createElement("div");
     t.id = "notif";
+    t.setAttribute("role", "status");
     /* bisa ditutup dengan klik */
     t.onclick = () => { clearTimeout(notif.waktu); t.classList.remove("tampil"); };
     document.body.appendChild(t);
   }
-  /* aksi opsional: { href, label } — tautan di dalam notif, mis. ke keranjang */
-  t.innerHTML = esc(String(teks)) + (aksi ? ` <a href="${aksi.href}">${esc(aksi.label)}</a>` : "");
+  /* aksi opsional: { href, label } = tautan (mis. ke keranjang); { klik, label } = tombol (mis. Urungkan) */
+  t.innerHTML = esc(String(teks)) + (!aksi ? ""
+    : aksi.klik ? ` <button type="button">${esc(aksi.label)}</button>`
+    : ` <a href="${aksi.href}">${esc(aksi.label)}</a>`);
+  if (aksi?.klik) t.querySelector("button").addEventListener("click", aksi.klik);
   t.classList.add("tampil");
   clearTimeout(notif.waktu);
   notif.waktu = aksi?.tetap || setTimeout(() => t.classList.remove("tampil"), aksi ? 5000 : 2600);
@@ -148,7 +152,8 @@ function notif(teks, aksi) {
 
 /* ---------- dialog konfirmasi (pengganti confirm) ---------- */
 /* dipakai: if (!await konfirmasi(...)) return; */
-function konfirmasi(judul, teks, labelYa = "Ya, Hapus") {
+/* bahaya = false untuk aksi yang bukan menghapus (mis. konfirmasi pembayaran) */
+function konfirmasi(judul, teks, labelYa = "Ya, Hapus", bahaya = true) {
   return new Promise((jawab) => {
     const sebelumnya = document.activeElement;
     const kotak = document.createElement("div");
@@ -157,7 +162,7 @@ function konfirmasi(judul, teks, labelYa = "Ya, Hapus") {
     <h3 id="konfirmasi-judul">${esc(judul)}</h3><p id="konfirmasi-teks">${esc(teks)}</p>
     <div class="btns">
       <button class="primary garis" type="button" data-tidak>Batal</button>
-      <button class="primary bahaya" type="button" data-ya>${esc(labelYa)}</button>
+      <button class="primary${bahaya ? " bahaya" : ""}" type="button" data-ya>${esc(labelYa)}</button>
     </div></div>`;
     const tutup = (ok) => {
       kotak.remove();
@@ -230,12 +235,26 @@ function lihatGambar(sumber, judul = "Bukti transfer") {
     kotak.id = "lightbox";
     kotak.className = "lightbox";
     kotak.hidden = true;
+    kotak.setAttribute("role", "dialog");
+    kotak.setAttribute("aria-modal", "true");
+    kotak.setAttribute("aria-labelledby", "lightbox-judul");
     kotak.innerHTML = `<figure>
-  <figcaption><b></b><button type="button" aria-label="Tutup">✕</button></figcaption>
+  <figcaption><b id="lightbox-judul"></b><button type="button" aria-label="Tutup">✕</button></figcaption>
   <img alt="">
 </figure>`;
+    const tutup = () => {
+      kotak.hidden = true;
+      document.removeEventListener("keydown", kotak.tombol);
+      const asal = kotak.asal;
+      if (asal && asal.isConnected && asal.focus) asal.focus();
+    };
+    /* Esc menutup; Tab tetap di tombol Tutup (satu-satunya kontrol) */
+    kotak.tombol = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); tutup(); }
+      else if (e.key === "Tab") { e.preventDefault(); kotak.querySelector("button").focus(); }
+    };
     kotak.addEventListener("click", (e) => {
-      if (e.target === kotak || e.target.closest("button")) kotak.hidden = true;
+      if (e.target === kotak || e.target.closest("button")) tutup();
     });
     document.body.appendChild(kotak);
   }
@@ -243,7 +262,12 @@ function lihatGambar(sumber, judul = "Bukti transfer") {
   const gambar = kotak.querySelector("img");
   gambar.src = sumber;
   gambar.alt = judul;
+  if (kotak.hidden) {
+    kotak.asal = document.activeElement;
+    document.addEventListener("keydown", kotak.tombol);
+  }
   kotak.hidden = false;
+  kotak.querySelector("button").focus();
 }
 
 /* ---------- widget daftar ---------- */
