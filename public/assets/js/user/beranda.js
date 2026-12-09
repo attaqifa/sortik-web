@@ -41,7 +41,7 @@ if (tamu) isi("tamuWrap", `<div class="ajak">
     <div><b>Mau pesan dari HP?</b>
     <p>Cukup nama, email, dan kata sandi.</p></div>
     <div class="aksi">
-      <a class="btn primary" href="../auth/daftar.html?kembali=index.html">Daftar gratis</a>
+      <a class="btn utama" href="../auth/daftar.html?kembali=index.html">Daftar gratis</a>
       <a class="btn" href="${keMasuk()}">Masuk</a>
     </div>
   </div>`);
