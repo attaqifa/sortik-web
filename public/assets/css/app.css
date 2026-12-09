@@ -510,6 +510,12 @@ span.parea { cursor: default; }
 .rakmini i { width: 11px; height: 11px; flex: none; border: 1px solid currentColor; border-radius: 2px; opacity: .75;
   background-image: linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px);
   background-size: 4.5px 4.5px; background-position: -1px -1px; }
+/* lantai (disingkat "Lt 2") sebaris dengan kode rak; tag tak pernah melebihi wadah —
+   bila nama lantai kustom terlalu panjang, hanya bagian lantai yang dipotong "…" */
+.rakmini { max-width: 100%; }
+.rakmini span { flex: none; }
+.rakmini small { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: inherit; font-weight: 500; opacity: .8; }
+.rakmini small::before { content: "· "; }
 /* di baris daftar (keranjang, antrean): tag sedikit menjauh dari teks sebelumnya */
 .row .rakmini, .ket .rakmini { margin: 2px 0 0 2px; vertical-align: 1px; }
 

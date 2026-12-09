@@ -106,7 +106,13 @@ const fotoHTML = (p) => {
 
 /* tag lokasi rak bermotif petak denah — kartu produk, keranjang, detail & antrean pesanan.
    <mark>, bukan <span>: aturan ".row span" dkk. tidak ikut menimpa gayanya */
-const tagRak = (kode) => `<mark class="rakmini" title="Lokasi di denah toko"><i aria-hidden="true"></i>Rak ${esc(labelRak(kode))}</mark>`;
+const tagRak = (kode) => {
+  /* satu baris ringkas: "Rak A1 · Lt 2"; nama lantai lengkap ada di title */
+  const i = lantaiDari(kode);
+  const lantai = i >= 0 && db.rak.lantai.length > 1 ? db.rak.lantai[i].nama : "";
+  const singkat = lantai.replace(/^lantai\s*/i, "Lt ");
+  return `<mark class="rakmini" title="Lokasi di denah toko: Rak ${esc(labelRak(kode))}"><i aria-hidden="true"></i><span>Rak ${esc(kode)}</span>${lantai ? `<small>${esc(singkat)}</small>` : ""}</mark>`;
+};
 
 const kartu = (p) => `<div class="kartu"><a class="pcard${p.stok ? "" : " habis"}" href="produk.html?id=${p.id}">
   <div class="pimg">${jmlTerjual(p.id) ? `<span class="ptanda laris">Terlaris</span>` : ""}${p.diskon ? `<span class="ptanda diskon">−${p.diskon}%</span>` : ""}${fotoHTML(p)}</div>
