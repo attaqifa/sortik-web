@@ -1,0 +1,74 @@
+/* SORTIK — token desain bersama (app.css & login.css memuat berkas ini) */
+:root {
+  /* tinta: warna utama interaktif (biru-baja kalem) */
+  --biru: #22426b;
+  --biru-tua: #162f4f;
+  --biru-navy: #14213d;
+  --biru-muda: #edf1f6;
+  --biru-garis: #d4dde8;
+
+  /* oranye sinyal — dipakai hemat: rak, hitungan, sorotan "di sini" */
+  --aksen: #e2611c;
+  --aksen-tua: #a8440d;
+  --aksen-isi: #fdeee3;
+  --aksen-garis: #f4c3a1;
+
+  /* warna netral — kertas hangat */
+  --tinta: #17202c;
+  --tinta-2: #444c58;
+  /* tinta-3/4 dipakai untuk teks: ≥4,5:1 di atas kertas, latar & isi muda */
+  --tinta-3: #585e69;
+  --tinta-4: #62676f;
+  --garis: #e4e0d7;
+  --garis-halus: #eeebe4;
+  --bidang: #d5d0c5;
+  --sorot: #f8f6f1;
+  --latar: #f3f1ec;
+  --kertas: #fffefb;
+  --abu-isi: #ece9e2;        /* isi abu: tab, langkah, pratinjau */
+  --bidang-kuat: #bdb6a8;    /* garis kontrol saat hover */
+  --redup: #c2bcae;          /* ikon dekoratif (bukan teks) */
+
+  /* turunan tinta untuk hover & sorotan */
+  --biru-hover: #e2e8f0;
+  --biru-garis-kuat: #b4c2d4;
+
+  /* status — teks / isi / garis atau aksen */
+  --ok: #1d6456;      --ok-isi: #dcefe9;      --ok-kuat: #23806c;
+  --awas: #8a4708;    --awas-isi: #fbecd5;    --awas-kuat: #e9a23b;
+  --bahaya: #b0261b;  --bahaya-isi: #fbe3df;  --bahaya-garis: #eeaaa1;  --bahaya-kuat: #c8372b;
+
+  /* warna rak per kategori di denah (8, berputar): isi / garis / teks.
+     Diredam agar denah tetap terbaca tanpa terasa seperti permen. */
+  --kat0-isi: #fbe9dc; --kat0-garis: #eab48f; --kat0-teks: #8a3c10;
+  --kat1-isi: #e1efe7; --kat1-garis: #9fcbb3; --kat1-teks: #24614a;
+  --kat2-isi: #ece6f3; --kat2-garis: #c3b2da; --kat2-teks: #5b3c86;
+  --kat3-isi: #f7e3e4; --kat3-garis: #e1a9ae; --kat3-teks: #8c2a36;
+  --kat4-isi: #dfeef1; --kat4-garis: #97c8d2; --kat4-teks: #1e5b68;
+  --kat5-isi: #e4e8f4; --kat5-garis: #aab5d9; --kat5-teks: #34437f;
+  --kat6-isi: #e0efea; --kat6-garis: #95cbbb; --kat6-teks: #1f5e52;
+  --kat7-isi: #edf0dc; --kat7-garis: #c3cd8c; --kat7-teks: #4c5a17;
+
+  /* huruf: font sistem yang rapi (CSP melarang font luar) + mono untuk kode */
+  --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --judul: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* skala huruf — 7 langkah */
+  --fs-1: 11.5px;  /* label mikro: tag, badge, nav HP, kode rak */
+  --fs-2: 12.5px;  /* meta & tombol kecil */
+  --fs-3: 14px;    /* teks isi & kontrol */
+  --fs-4: 15px;    /* dasar & nama item */
+  --fs-5: 17px;    /* judul kartu */
+  --fs-6: 20px;    /* judul bagian, harga */
+  --fs-7: 26px;    /* judul halaman, angka statistik */
+
+  /* bentuk & efek — sudut sedikit lebih tegas, seperti denah */
+  --r: 10px;      /* radius wadah: kartu, panel, kotak */
+  --r-s: 8px;     /* radius kontrol: tombol & medan isian */
+  --r-xs: 5px;    /* radius rak di denah & input mini */
+  --r-pil: 999px; /* pil: chip, tag, badge */
+  --melayang: 0 10px 30px rgba(20, 33, 61, .12), 0 2px 6px rgba(20, 33, 61, .06);
+  --fokus: 0 0 0 3px rgba(34, 66, 107, .16);
+  --cepat: .16s ease;
+}
