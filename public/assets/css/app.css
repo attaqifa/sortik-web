@@ -512,7 +512,7 @@ span.parea { cursor: default; }
 .pimg .foto-cadangan { width: 46px; height: 46px; color: var(--redup); }
 .thumb img, .pimg img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 /* badge diskon di pojok kartu & thumbnail kelola */
-.ptanda { position: absolute; top: 8px; left: 8px; z-index: 1; padding: 2px 7px; font-size: var(--fs-1); font-weight: 700; color: #fff; background: var(--aksen); border-radius: var(--r-xs); }
+.ptanda { position: absolute; top: 8px; left: 8px; z-index: 1; padding: 2px 7px; font-size: var(--fs-1); font-weight: 700; color: #fff; background: var(--promo); border-radius: var(--r-xs); }
 /* badge ganda di kartu: Terlaris kiri, diskon kanan */
 .ptanda.laris { background: var(--biru-navy); }
 .ptanda.diskon { left: auto; right: 8px; }
@@ -576,7 +576,7 @@ a.pcard:focus-visible { outline: 2px solid var(--biru); }
 .chipstat .stok { color: var(--ok); background: var(--ok-isi); }
 .chipstat .stok.habis { color: var(--bahaya); background: var(--bahaya-isi); }
 .chipstat .stok.menipis { color: var(--awas); background: var(--awas-isi); }
-.chipstat .promo { color: var(--aksen-tua); background: var(--aksen-isi); }
+.chipstat .promo { color: var(--promo-tua); background: var(--promo-isi); }
 .chipstat a { color: var(--biru-tua); background: var(--biru-muda); text-decoration: none; transition: background var(--cepat); }
 .chipstat a:hover { background: var(--biru-hover); }
 
@@ -839,7 +839,8 @@ body:has(.herocari) .caribar { display: none !important; }
 .heroBanner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .heroBanner:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .heroTag { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; gap: 4px; padding: 28px 16px 14px; color: #fff; background: linear-gradient(transparent, rgba(14, 22, 40, .86)); }
-.heroTag span { align-self: flex-start; padding: 1px 6px; font-size: var(--fs-1); font-weight: 700; background: var(--aksen); border-radius: var(--r-xs); }
+.heroTag span { align-self: flex-start; padding: 1px 6px; font-size: var(--fs-1); font-weight: 700; background: rgba(255, 255, 255, .18); border-radius: var(--r-xs); }
+.heroTag span.diskon { background: var(--promo); }
 .heroTag b { font-size: var(--fs-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .heroTag em { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
 .heroTag s { font-weight: 400; opacity: .7; }
