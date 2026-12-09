@@ -127,7 +127,7 @@ function pesanan_buat(): void
         $terbuka = (int) db_satu("SELECT count(*) AS n FROM pesanan
                                   WHERE pembeli_id = ? AND status = 'Menunggu' AND NOT lunas", [$u['id']])['n'];
         if ($terbuka >= MAKS_PESANAN_TERBUKA) {
-            throw new GalatHttp(409, 'Anda masih punya ' . $terbuka . ' pesanan yang belum dibayar. '
+            throw new GalatHttp(409, 'Kamu masih punya ' . $terbuka . ' pesanan yang belum dibayar. '
                 . 'Selesaikan pembayaran atau batalkan salah satunya dulu.');
         }
         /* kunci keranjang dulu: checkout ganda dari pembeli yang sama menemukan keranjang kosong */
@@ -148,7 +148,7 @@ function pesanan_buat(): void
                 throw new GalatHttp(409, 'Ada barang di keranjang yang sudah tidak tersedia.');
             }
             if ($p['stok'] < $i['jumlah']) {
-                throw new GalatHttp(409, "Stok {$p['nama']} tidak mencukupi (sisa {$p['stok']}). Periksa keranjang Anda.");
+                throw new GalatHttp(409, "Stok {$p['nama']} tidak mencukupi (sisa {$p['stok']}). Periksa keranjangmu.");
             }
         }
         $ongkir = $cara === 'antar' ? (int) db_satu('SELECT ongkir FROM toko WHERE id = 1')['ongkir'] : 0;

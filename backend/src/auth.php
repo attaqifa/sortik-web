@@ -142,7 +142,7 @@ function wajib_peran(string ...$boleh): array
 {
     $u = wajib_login();
     if (!in_array($u['role'], $boleh, true)) {
-        throw new GalatHttp(403, 'Peran Anda tidak boleh melakukan ini.');
+        throw new GalatHttp(403, 'Akunmu tidak punya akses untuk melakukan ini.');
     }
     return $u;
 }

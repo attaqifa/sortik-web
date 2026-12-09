@@ -53,7 +53,7 @@ const rincian = (o) => {
   <div class="sum"><span>Ongkir</span><b>${rp(o.ongkir)}</b></div>
   <div class="sum"><span>Total pesanan</span><b>${rp(o.total)}</b></div>
   <div class="sum"><span>Pengambilan</span><b>${AMBIL[o.cara] || AMBIL.ambil}${o.alamat ? " — " + esc(o.alamat) : ""}</b></div>
-  <div class="sum"><span>Pembayaran</span><b>${esc(o.bayar || "Transfer ke admin")}</b></div>
+  <div class="sum"><span>Pembayaran</span><b>${esc(labelBayar(o.bayar || "Transfer ke admin"))}</b></div>
   <div class="sum"><span>Status bayar</span><b>${tagBayar(o)}</b></div>
   ${batal(o) ? `<div class="sum"><span>Status</span><b>Dibatalkan${o.alasanBatal ? " — " + esc(o.alasanBatal) : ""}</b></div>` : ""}
   ${transfer && !batal(o) && (o.bukti || !o.lunas) ? `<div class="bukti-blok">

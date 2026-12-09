@@ -100,7 +100,7 @@ isi("belum", belum.length ? [...belum].sort((a, b) => b.tanggal.localeCompare(a.
   const p = produkById(o.items[0].produk);
   return `<a class="row" href="../toko/pesanan.html?id=${o.id}">
     <div class="thumb">${fotoHTML(p)}</div>
-    <div><b>${esc(p.nama || "-")}${o.items.length > 1 ? ` + ${o.items.length - 1} produk` : ""}</b><span>${kodePesanan(o)} · ${tglID(o.tanggal)} · ${esc(o.pembeli || "-")} · ${esc(o.bayar)}</span></div>
+    <div><b>${esc(p.nama || "-")}${o.items.length > 1 ? ` + ${o.items.length - 1} produk` : ""}</b><span>${kodePesanan(o)} · ${tglID(o.tanggal)} · ${esc(o.pembeli || "-")} · ${esc(labelBayar(o.bayar))}</span></div>
     <em class="wait">${rp(nilaiPesanan(o))}</em>
   </a>`;
 }).join("") : pesanKosong("clock", "Semua pesanan sudah dibayar."));

@@ -33,7 +33,7 @@ el("a-hapusfoto").onclick = () => { avatar = ""; renderAvatar(); };
 const fotoBaru = () => /^data:/.test(avatar);
 
 el("a-simpan").onclick = async () => {
-  if (!u.id) return notif("Masuk dulu dengan akun Anda untuk mengubah profil.");
+  if (!u.id) return notif("Masuk dulu dengan akunmu untuk mengubah profil.");
   const nama = el("a-nama").value.trim();
   if (!nama) return el("a-nama").focus();
 
