@@ -13,6 +13,11 @@
   --aksen-isi: #fdeee3;
   --aksen-garis: #f4c3a1;
 
+  /* promo — khusus diskon, agar oranye tetap berarti "barangnya di sini" */
+  --promo: #b4235a;
+  --promo-tua: #8f1a47;
+  --promo-isi: #fbe6ee;
+
   /* warna netral — kertas hangat */
   --tinta: #17202c;
   --tinta-2: #444c58;
