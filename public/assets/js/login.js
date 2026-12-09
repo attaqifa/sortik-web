@@ -3,16 +3,15 @@
 /* buka halaman masuk/daftar selalu mengakhiri sesi sebelumnya */
 api.post("/keluar");
 
-/* branding toko dari server (sebelum terisi tetap "SORTIK") */
+/* store branding from the server; without a store name the SORTIK logo stays */
 api.get("/toko").then(({ data }) => {
-  const nama = (data && data.nama) || "SORTIK";
-  document.querySelectorAll(".brand").forEach((brand) => {
-    const h1 = brand.querySelector("h1");
-    if (!h1) return;
-    h1.textContent = nama;
+  if (!data?.nama) return;
+  document.querySelectorAll(".brand h1").forEach((h1) => {
+    h1.textContent = data.nama;
     const co = document.createElement("i");
     co.className = "co";
-    co.textContent = "with SORTIK";
+    const logo = Object.assign(new Image(79, 12), { src: "../assets/img/sortik-logo-white.svg", alt: "SORTIK" });
+    co.append("with", logo);
     h1.append(co);
   });
 });

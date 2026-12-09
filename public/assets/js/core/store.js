@@ -176,7 +176,7 @@ function gambarSidebar() {
     ? `<form class="caribar" action="cari.html" method="get" role="search"><span class="ikon" data-lucide="search"></span><input type="search" name="q" placeholder="Cari produk atau kode rak…" aria-label="Cari produk"></form>`
     : "";
   isi("side", `<a class="logo" href="${TUJUAN_PERAN[peran] || "index.html"}">
-  <img src="${db.toko.logo ? urlGambar(db.toko.logo) : "../assets/img/SortikLogo.jpeg"}" alt="Logo toko" width="34"><span class="namatoko"><b>${esc(db.toko.nama || "SORTIK")}</b><i>SORTIK</i></span>
+  <img src="${db.toko.logo ? urlGambar(db.toko.logo) : "../assets/img/sortik-mark.svg"}" alt="Logo toko" width="34"><span class="namatoko"><b>${esc(db.toko.nama || "SORTIK")}</b><i><img class="merek" src="../assets/img/sortik-logo.svg" alt="SORTIK" width="66" height="10"></i></span>
 </a>
 <nav>${menu.map(([grup, item]) => `<div class="navgrup"><span class="navjudul">${grup}</span>${item.map(([ikon, label, href, ekstra = "", singkat = label]) =>
     `<a class="${[halamanAktif(href) && "on", utama && !utama.includes(href) && "sekunder"].filter(Boolean).join(" ")}" href="${href}"${halamanAktif(href) ? ' aria-current="page"' : ""}><span class="ikon" data-lucide="${ikon}"></span><span class="lengkap">${label}</span><span class="pendek">${singkat}</span> ${ekstra}</a>`).join("")}</div>`).join("")}

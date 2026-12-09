@@ -31,8 +31,10 @@ h1, h2 { font-family: var(--judul); letter-spacing: -.02em; }
 }
 
 .brand h1 { font-size: var(--fs-7); font-weight: 800; letter-spacing: 4px; line-height: 1; }
-.brand h1 .co { display: block; margin-top: 8px; font-size: var(--fs-2); font-weight: 700; font-style: normal; letter-spacing: 2.5px; text-transform: uppercase; opacity: .7; }
-.brand .brandlogo { display: block; width: 44px; height: 44px; object-fit: contain; margin: 0 0 14px; border-radius: var(--r-s); }
+.brand .co { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: var(--fs-2); font-weight: 700; font-style: normal; letter-spacing: 2.5px; text-transform: uppercase; color: rgb(255 255 255 / .7); }
+.brand .co img { display: block; width: auto; height: 12px; }
+.brand .brandlogo { display: block; width: auto; height: 30px; max-width: 100%; }
+.recovery .brand .brandlogo { height: 26px; }
 .brand p { margin-top: 10px; font-size: var(--fs-3); color: #d3dae6; }
 
 /* pesan galat */
