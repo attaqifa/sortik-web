@@ -1,0 +1,2967 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 10,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 1096 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\attaq\\attaqi-projects\\sortik-web\\output\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 8 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\attaq\\attaqi-projects\\sortik-web\\output\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"bg\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#bg",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\attaq\\attaqi-projects\\sortik-web\\output\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"bg\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s1\"> is a timeline element that contains nested <div id=\"s1-exit\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s1",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\attaq\\attaqi-projects\\sortik-web\\output\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s23\"> is a timeline element that contains nested <div id=\"s23-in\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s23",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\attaq\\attaqi-projects\\sortik-web\\output\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s23\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s4\"> is a timeline element that contains nested <div id=\"s4-in\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s4",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\attaq\\attaqi-projects\\sortik-web\\output\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s5\"> is a timeline element that contains nested <div id=\"s5-in\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s5",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\attaq\\attaqi-projects\\sortik-web\\output\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s5\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s6\"> is a timeline element that contains nested <div id=\"s6-in\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s6",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\attaq\\attaqi-projects\\sortik-web\\output\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s6\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s7\"> is a timeline element that contains nested <div id=\"s7-bg\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s7",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\attaq\\attaqi-projects\\sortik-web\\output\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s7\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s8\"> is a timeline element that contains nested <div id=\"s8-a\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s8",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\attaq\\attaqi-projects\\sortik-web\\output\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s8\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 6,
+    "findings": [
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 10.833,
+        "selector": "#mp1",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 200,
+          "top": 270,
+          "right": 320,
+          "bottom": 390,
+          "width": 120,
+          "height": 120
+        },
+        "containerSelector": "#mark1",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 768,
+          "top": 308,
+          "right": 1152,
+          "bottom": 692,
+          "width": 384,
+          "height": 384
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 200,
+          "y": 270,
+          "width": 120,
+          "height": 120
+        },
+        "firstSeen": 10.833,
+        "lastSeen": 10.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.833
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 10.833,
+        "selector": "#mp2",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 200,
+          "top": 460,
+          "right": 320,
+          "bottom": 580,
+          "width": 120,
+          "height": 120
+        },
+        "containerSelector": "#mark1",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 768,
+          "top": 308,
+          "right": 1152,
+          "bottom": 692,
+          "width": 384,
+          "height": 384
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 200,
+          "y": 460,
+          "width": 120,
+          "height": 120
+        },
+        "firstSeen": 10.833,
+        "lastSeen": 10.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.833
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 10.833,
+        "selector": "#mp3",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 200,
+          "top": 650,
+          "right": 320,
+          "bottom": 770,
+          "width": 120,
+          "height": 120
+        },
+        "containerSelector": "#mark1",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 768,
+          "top": 308,
+          "right": 1152,
+          "bottom": 692,
+          "width": 384,
+          "height": 384
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 200,
+          "y": 650,
+          "width": 120,
+          "height": 120
+        },
+        "firstSeen": 10.833,
+        "lastSeen": 10.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.833
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 54.167,
+        "selector": "#l1 > span:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 415,
+          "top": 288.4,
+          "right": 1504.98,
+          "bottom": 372.4,
+          "width": 1089.98,
+          "height": 84
+        },
+        "containerSelector": "#l1",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 407,
+          "top": 196,
+          "right": 1512.98,
+          "bottom": 286,
+          "width": 1105.98,
+          "height": 90
+        },
+        "overflow": {
+          "bottom": 86.4
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 415,
+          "y": 288.4,
+          "width": 1089.98,
+          "height": 84
+        },
+        "firstSeen": 54.167,
+        "lastSeen": 54.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          54.167
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 54.167,
+        "selector": "#l2 > span:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 397.92,
+          "top": 378.4,
+          "right": 1522.06,
+          "bottom": 462.4,
+          "width": 1124.14,
+          "height": 84
+        },
+        "containerSelector": "#l2",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 389.92,
+          "top": 286,
+          "right": 1530.06,
+          "bottom": 376,
+          "width": 1140.14,
+          "height": 90
+        },
+        "overflow": {
+          "bottom": 86.4
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 397.92,
+          "y": 378.4,
+          "width": 1124.14,
+          "height": 84
+        },
+        "firstSeen": 54.167,
+        "lastSeen": 54.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          54.167
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 61.389,
+        "selector": "#endlock",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -6.05,
+          "top": -3.02,
+          "right": 1926.05,
+          "bottom": 1083.78,
+          "width": 1932.1,
+          "height": 1086.8
+        },
+        "containerSelector": "#s8",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 6.05,
+          "right": 6.05,
+          "top": 3.02,
+          "bottom": 3.78
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -6.05,
+          "y": -3.02,
+          "width": 1932.1,
+          "height": 1086.8
+        },
+        "firstSeen": 61.389,
+        "lastSeen": 61.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          61.389
+        ]
+      }
+    ],
+    "duration": 65,
+    "samples": [
+      3.611,
+      10.833,
+      18.056,
+      25.278,
+      32.5,
+      39.722,
+      46.944,
+      54.167,
+      61.389
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 6,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      3.611,
+      18.056,
+      32.5,
+      46.944,
+      61.389
+    ],
+    "checked": 79,
+    "passed": 79
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 7,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"pesan belum dibalas\" (3 words) is on screen 0.20 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "pesan belum dibalas",
+        "selector": "#inbox1 > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 983.11,
+          "y": 74.63,
+          "width": 239.84000000000003,
+          "height": 30.739999999999995
+        },
+        "time": 0.305,
+        "words": 3,
+        "seconds": 0.195,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 0,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 0.125,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 0.25,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 0.375,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 0.5,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 0.625,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 0.75,
+            "opacity": 1,
+            "heightPx": 29
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 129 text elements stay under it for 0.5 s or more, the smallest \"Bayu\" at 17 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Bayu",
+        "selector": "#s1-field > div:nth-of-type(4) > div:nth-of-type(1) > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1116.67,
+          "y": 608.89,
+          "width": 42.21,
+          "height": 22.81
+        },
+        "time": 1.375,
+        "times": [
+          0,
+          0.375,
+          0.375,
+          0.375,
+          0.5,
+          0.75,
+          0.75,
+          0.75,
+          1.125,
+          1.125,
+          1.125,
+          1.375,
+          1.375,
+          1.375,
+          1.75,
+          1.75,
+          1.75,
+          2,
+          2,
+          2,
+          2.375,
+          2.375,
+          2.375,
+          2.625,
+          2.625,
+          2.625,
+          2.875,
+          2.875,
+          2.875,
+          3.25,
+          3.25,
+          3.25,
+          3.625,
+          3.625,
+          3.625,
+          3.875,
+          3.875,
+          3.875,
+          4.25,
+          4.25,
+          4.25,
+          4.5,
+          4.5,
+          4.5,
+          19.625,
+          22.375,
+          22.5,
+          22.625,
+          23.125,
+          23.125,
+          25.5,
+          25.5,
+          27.625,
+          27.625,
+          28,
+          28.125,
+          28.25,
+          28.25,
+          28.375,
+          28.375,
+          28.375,
+          28.5,
+          28.5,
+          28.5,
+          28.625,
+          28.75,
+          28.75,
+          28.75,
+          28.875,
+          29.5,
+          30.125,
+          31.5,
+          35.875,
+          35.875,
+          35.875,
+          35.875,
+          35.875,
+          35.875,
+          38.5,
+          38.625,
+          39.25,
+          40.875,
+          40.875,
+          40.875,
+          40.875,
+          40.875,
+          40.875,
+          40.875,
+          40.875,
+          40.875,
+          40.875,
+          40.875,
+          40.875,
+          40.875,
+          40.875,
+          47.125,
+          47.125,
+          47.25,
+          47.25,
+          47.25,
+          47.375,
+          47.375,
+          47.375,
+          47.5,
+          47.5,
+          47.5,
+          47.5,
+          47.5,
+          47.5,
+          48.25,
+          49.125,
+          49.125,
+          49.125,
+          49.125,
+          49.125,
+          49.125,
+          49.125,
+          49.125,
+          49.125,
+          50.125,
+          50.25,
+          50.25,
+          50.375,
+          50.5,
+          50.5,
+          50.625,
+          54.375,
+          56.25,
+          56.625
+        ],
+        "fontPx": 16.94,
+        "floorPx": 28,
+        "seconds": 3.875,
+        "elements": [
+          {
+            "selector": "#s1-field > div:nth-of-type(4) > div:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "Bayu",
+            "fontPx": 16.94,
+            "time": 1.375,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(4) > div:nth-of-type(1) > b:nth-of-type(1) > i:nth-of-type(1)",
+            "text": "08.06",
+            "fontPx": 16.94,
+            "time": 1.375,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(9) > div:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "Dewi",
+            "fontPx": 17.2,
+            "time": 2.875,
+            "seconds": 2.25
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(9) > div:nth-of-type(1) > b:nth-of-type(1) > i:nth-of-type(1)",
+            "text": "08.13",
+            "fontPx": 17.2,
+            "time": 2.875,
+            "seconds": 2.25
+          },
+          {
+            "selector": "#rak-C1 > small:nth-of-type(1)",
+            "text": "Game",
+            "fontPx": 18.07,
+            "time": 28.375,
+            "seconds": 4
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(6) > div:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "Joko",
+            "fontPx": 18.19,
+            "time": 2,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(6) > div:nth-of-type(1) > b:nth-of-type(1) > i:nth-of-type(1)",
+            "text": "08.09",
+            "fontPx": 18.19,
+            "time": 2,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(8) > div:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "Putra",
+            "fontPx": 18.31,
+            "time": 2.625,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(8) > div:nth-of-type(1) > b:nth-of-type(1) > i:nth-of-type(1)",
+            "text": "08.12",
+            "fontPx": 18.31,
+            "time": 2.625,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(1) > div:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "Rina",
+            "fontPx": 18.33,
+            "time": 0.375,
+            "seconds": 5.875
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(1) > div:nth-of-type(1) > b:nth-of-type(1) > i:nth-of-type(1)",
+            "text": "08.02",
+            "fontPx": 18.33,
+            "time": 0.375,
+            "seconds": 5.875
+          },
+          {
+            "selector": "#rak-B1 > small:nth-of-type(1)",
+            "text": "Laptop",
+            "fontPx": 18.37,
+            "time": 28.25,
+            "seconds": 4.125
+          },
+          {
+            "selector": "#admin > div:nth-of-type(2)",
+            "text": "Stok",
+            "fontPx": 18.43,
+            "time": 49.125,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#admin > div:nth-of-type(8)",
+            "text": "Keuangan",
+            "fontPx": 18.43,
+            "time": 49.125,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#fin-in > small:nth-of-type(1)",
+            "text": "Pemasukan",
+            "fontPx": 18.43,
+            "time": 50.5,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#fin-out > small:nth-of-type(1)",
+            "text": "Pengeluaran",
+            "fontPx": 18.43,
+            "time": 50.625,
+            "seconds": 3
+          },
+          {
+            "selector": "#rak-A1 > small:nth-of-type(1)",
+            "text": "Smartphone",
+            "fontPx": 18.65,
+            "time": 28.125,
+            "seconds": 4.25
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(2) > div:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "Dimas",
+            "fontPx": 18.76,
+            "time": 0.75,
+            "seconds": 5.5
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(2) > div:nth-of-type(1) > b:nth-of-type(1) > i:nth-of-type(1)",
+            "text": "08.03",
+            "fontPx": 18.76,
+            "time": 0.75,
+            "seconds": 5.5
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(5) > div:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "Ayu",
+            "fontPx": 18.96,
+            "time": 1.75,
+            "seconds": 3.375
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(5) > div:nth-of-type(1) > b:nth-of-type(1) > i:nth-of-type(1)",
+            "text": "08.08",
+            "fontPx": 18.96,
+            "time": 1.75,
+            "seconds": 3.375
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(12) > div:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "Mega",
+            "fontPx": 19,
+            "time": 3.875,
+            "seconds": 1.375
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(12) > div:nth-of-type(1) > b:nth-of-type(1) > i:nth-of-type(1)",
+            "text": "08.16",
+            "fontPx": 19,
+            "time": 3.875,
+            "seconds": 1.375
+          },
+          {
+            "selector": "#door-lbl",
+            "text": "Pintu masuk",
+            "fontPx": 19,
+            "time": 28.875,
+            "seconds": 7.125
+          },
+          {
+            "selector": "#me-lbl",
+            "text": "Kamu di sini",
+            "fontPx": 19,
+            "time": 29.5,
+            "seconds": 0.625
+          },
+          {
+            "selector": "#co-card > div:nth-of-type(2)",
+            "text": "Cara terima",
+            "fontPx": 19,
+            "time": 35.875,
+            "seconds": 9.75
+          },
+          {
+            "selector": "#co-card > div:nth-of-type(4)",
+            "text": "Pembayaran",
+            "fontPx": 19,
+            "time": 35.875,
+            "seconds": 9.75
+          },
+          {
+            "selector": "#pay-qris > small:nth-of-type(1)",
+            "text": "semua e-wallet & m-banking",
+            "fontPx": 19,
+            "time": 38.5,
+            "seconds": 7.125
+          },
+          {
+            "selector": "#pay-kasir > small:nth-of-type(1)",
+            "text": "tunai atau kartu",
+            "fontPx": 19,
+            "time": 38.625,
+            "seconds": 7
+          },
+          {
+            "selector": "#reply > div:nth-of-type(2) > b:nth-of-type(1)",
+            "text": "Toko · dibalas",
+            "fontPx": 19,
+            "time": 56.625,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(3) > div:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "Sari",
+            "fontPx": 19.14,
+            "time": 1.125,
+            "seconds": 5.125
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(3) > div:nth-of-type(1) > b:nth-of-type(1) > i:nth-of-type(1)",
+            "text": "08.05",
+            "fontPx": 19.14,
+            "time": 1.125,
+            "seconds": 5.125
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(10) > div:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "Andi",
+            "fontPx": 19.25,
+            "time": 3.25,
+            "seconds": 2
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(10) > div:nth-of-type(1) > b:nth-of-type(1) > i:nth-of-type(1)",
+            "text": "08.15",
+            "fontPx": 19.25,
+            "time": 3.25,
+            "seconds": 2
+          },
+          {
+            "selector": "#r1 > div:nth-of-type(1) > small:nth-of-type(1)",
+            "text": "Ambil di toko · Rp698.000",
+            "fontPx": 19.4,
+            "time": 47.25,
+            "seconds": 6.375
+          },
+          {
+            "selector": "#staff > div:nth-of-type(3) > div:nth-of-type(1) > small:nth-of-type(1)",
+            "text": "Diantar · Rp249.200",
+            "fontPx": 19.4,
+            "time": 47.375,
+            "seconds": 6.25
+          },
+          {
+            "selector": "#staff > div:nth-of-type(4) > div:nth-of-type(1) > small:nth-of-type(1)",
+            "text": "Diantar · Rp4.510.000",
+            "fontPx": 19.4,
+            "time": 47.5,
+            "seconds": 6.125
+          },
+          {
+            "selector": "#staff > div:nth-of-type(5) > div:nth-of-type(1) > small:nth-of-type(1)",
+            "text": "Ambil di toko · Rp1.047.000",
+            "fontPx": 19.4,
+            "time": 47.5,
+            "seconds": 6.125
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(7) > div:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "Lina",
+            "fontPx": 19.54,
+            "time": 2.375,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(7) > div:nth-of-type(1) > b:nth-of-type(1) > i:nth-of-type(1)",
+            "text": "08.11",
+            "fontPx": 19.54,
+            "time": 2.375,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(11) > div:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "Fajar",
+            "fontPx": 19.63,
+            "time": 3.625,
+            "seconds": 1.625
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(11) > div:nth-of-type(1) > b:nth-of-type(1) > i:nth-of-type(1)",
+            "text": "08.16",
+            "fontPx": 19.63,
+            "time": 3.625,
+            "seconds": 1.625
+          },
+          {
+            "selector": "div.qr-to",
+            "text": "Toko Elektronik Sortik",
+            "fontPx": 19.73,
+            "time": 39.25,
+            "seconds": 1.625
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(14) > div:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "Rudi",
+            "fontPx": 19.81,
+            "time": 4.5,
+            "seconds": 0.75
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(14) > div:nth-of-type(1) > b:nth-of-type(1) > i:nth-of-type(1)",
+            "text": "08.18",
+            "fontPx": 19.81,
+            "time": 4.5,
+            "seconds": 0.75
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(13) > div:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "Nanda",
+            "fontPx": 19.9,
+            "time": 4.25,
+            "seconds": 0.875
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(13) > div:nth-of-type(1) > b:nth-of-type(1) > i:nth-of-type(1)",
+            "text": "08.17",
+            "fontPx": 19.9,
+            "time": 4.25,
+            "seconds": 0.875
+          },
+          {
+            "selector": "#rak-A2 > small:nth-of-type(1)",
+            "text": "Audio",
+            "fontPx": 20,
+            "time": 28.25,
+            "seconds": 7.75
+          },
+          {
+            "selector": "#rak-B2 > small:nth-of-type(1)",
+            "text": "Televisi",
+            "fontPx": 20,
+            "time": 28.375,
+            "seconds": 4
+          },
+          {
+            "selector": "#rak-C2 > small:nth-of-type(1)",
+            "text": "Kamera",
+            "fontPx": 20,
+            "time": 28.5,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#kasir",
+            "text": "Kasir",
+            "fontPx": 20,
+            "time": 28.75,
+            "seconds": 7.25
+          },
+          {
+            "selector": "div.item > div:nth-of-type(2) > small:nth-of-type(1)",
+            "text": "1 × Rp239.200",
+            "fontPx": 20,
+            "time": 35.875,
+            "seconds": 9.75
+          },
+          {
+            "selector": "div.note",
+            "text": "Diperbarui otomatis, tanpa perlu bertanya.",
+            "fontPx": 20,
+            "time": 40.875,
+            "seconds": 4.75
+          },
+          {
+            "selector": "#staff > div:nth-of-type(1) > div:nth-of-type(2) > small:nth-of-type(1)",
+            "text": "Antrean pesanan",
+            "fontPx": 20.37,
+            "time": 47.125,
+            "seconds": 6.5
+          },
+          {
+            "selector": "#staff > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "4 aktif",
+            "fontPx": 20.37,
+            "time": 47.125,
+            "seconds": 6.5
+          },
+          {
+            "selector": "#staff > div:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Selesai",
+            "fontPx": 20.37,
+            "time": 47.375,
+            "seconds": 6.25
+          },
+          {
+            "selector": "#staff > div:nth-of-type(4) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Diproses",
+            "fontPx": 20.37,
+            "time": 47.5,
+            "seconds": 6.125
+          },
+          {
+            "selector": "#staff > div:nth-of-type(5) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Siap",
+            "fontPx": 20.37,
+            "time": 47.5,
+            "seconds": 6.125
+          },
+          {
+            "selector": "#r1 > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Diproses",
+            "fontPx": 20.37,
+            "time": 48.25,
+            "seconds": 5.375
+          },
+          {
+            "selector": "#admin > div:nth-of-type(1) > div:nth-of-type(2) > small:nth-of-type(1)",
+            "text": "Stok & keuangan",
+            "fontPx": 20.37,
+            "time": 49.125,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#admin > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "November",
+            "fontPx": 20.37,
+            "time": 49.125,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#admin > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Powerbank 20000mAh",
+            "fontPx": 20.37,
+            "time": 49.125,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#admin > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "TWS Earbuds Pro",
+            "fontPx": 20.37,
+            "time": 49.125,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#admin > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Galaxy A55",
+            "fontPx": 20.37,
+            "time": 49.125,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#admin > div:nth-of-type(6) > span:nth-of-type(1)",
+            "text": "Sony WH-1000XM5",
+            "fontPx": 20.37,
+            "time": 49.125,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#admin > div:nth-of-type(7) > span:nth-of-type(1)",
+            "text": "Konsol Game",
+            "fontPx": 20.37,
+            "time": 49.125,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#admin > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "30",
+            "fontPx": 20.37,
+            "time": 50.125,
+            "seconds": 3.5
+          },
+          {
+            "selector": "#admin > div:nth-of-type(4) > span:nth-of-type(3)",
+            "text": "24",
+            "fontPx": 20.37,
+            "time": 50.25,
+            "seconds": 3.375
+          },
+          {
+            "selector": "#admin > div:nth-of-type(5) > span:nth-of-type(3)",
+            "text": "12",
+            "fontPx": 20.37,
+            "time": 50.25,
+            "seconds": 3.375
+          },
+          {
+            "selector": "#admin > div:nth-of-type(6) > span:nth-of-type(3)",
+            "text": "6",
+            "fontPx": 20.37,
+            "time": 50.375,
+            "seconds": 3.25
+          },
+          {
+            "selector": "span.snum.out",
+            "text": "Habis",
+            "fontPx": 20.37,
+            "time": 50.5,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#p-chip",
+            "text": "Audio / Headphone",
+            "fontPx": 21,
+            "time": 22.5,
+            "seconds": 5.375
+          },
+          {
+            "selector": "div.map-head > span:nth-of-type(1)",
+            "text": "Lantai 1",
+            "fontPx": 21,
+            "time": 27.625,
+            "seconds": 8.375
+          },
+          {
+            "selector": "#ml-k",
+            "text": "Denah toko",
+            "fontPx": 21,
+            "time": 28,
+            "seconds": 8
+          },
+          {
+            "selector": "#callout",
+            "text": "TWS Earbuds Pro di sini",
+            "fontPx": 21,
+            "time": 31.5,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#st-card > div:nth-of-type(1)",
+            "text": "Status pesanan",
+            "fontPx": 21,
+            "time": 40.875,
+            "seconds": 4.75
+          },
+          {
+            "selector": "div.st-chips > span:nth-of-type(1)",
+            "text": "Diantar",
+            "fontPx": 21,
+            "time": 40.875,
+            "seconds": 4.75
+          },
+          {
+            "selector": "div.st-chips > span:nth-of-type(2)",
+            "text": "QRIS",
+            "fontPx": 21,
+            "time": 40.875,
+            "seconds": 4.75
+          },
+          {
+            "selector": "div.st-chips > span:nth-of-type(3)",
+            "text": "Lunas",
+            "fontPx": 21,
+            "time": 40.875,
+            "seconds": 4.75
+          },
+          {
+            "selector": "div.hero > div:nth-of-type(2)",
+            "text": "Status sekarang",
+            "fontPx": 21,
+            "time": 40.875,
+            "seconds": 4.75
+          },
+          {
+            "selector": "span.chip.orange",
+            "text": "Menunggu",
+            "fontPx": 21,
+            "time": 47.25,
+            "seconds": 1
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "B",
+            "fontPx": 21.39,
+            "time": 1.375,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(9) > span:nth-of-type(1)",
+            "text": "D",
+            "fontPx": 21.73,
+            "time": 2.875,
+            "seconds": 2.25
+          },
+          {
+            "selector": "span.kbd",
+            "text": "Enter",
+            "fontPx": 21.75,
+            "time": 19.625,
+            "seconds": 8.25
+          },
+          {
+            "selector": "span.terlaris",
+            "text": "Terlaris",
+            "fontPx": 22,
+            "time": 22.375,
+            "seconds": 5.5
+          },
+          {
+            "selector": "#mini > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Rak A2 · Lantai 1",
+            "fontPx": 22,
+            "time": 30.125,
+            "seconds": 5.875
+          },
+          {
+            "selector": "div.total > span:nth-of-type(1)",
+            "text": "Total + ongkir",
+            "fontPx": 22,
+            "time": 35.875,
+            "seconds": 9.75
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(6) > span:nth-of-type(1)",
+            "text": "J",
+            "fontPx": 22.98,
+            "time": 2,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#inbox1 > span:nth-of-type(3)",
+            "text": "pesan belum dibalas",
+            "fontPx": 23,
+            "time": 0,
+            "seconds": 6.25
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(8) > span:nth-of-type(1)",
+            "text": "P",
+            "fontPx": 23.12,
+            "time": 2.625,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "R",
+            "fontPx": 23.15,
+            "time": 0.375,
+            "seconds": 5.5
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "D",
+            "fontPx": 23.7,
+            "time": 0.75,
+            "seconds": 5.125
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "A",
+            "fontPx": 23.95,
+            "time": 1.75,
+            "seconds": 3.375
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(12) > span:nth-of-type(1)",
+            "text": "M",
+            "fontPx": 24,
+            "time": 3.875,
+            "seconds": 1.375
+          },
+          {
+            "selector": "#found",
+            "text": "ditemukan untuk “tws earbuds”",
+            "fontPx": 24,
+            "time": 23.125,
+            "seconds": 4.75
+          },
+          {
+            "selector": "#found > b:nth-of-type(1)",
+            "text": "1 produk",
+            "fontPx": 24,
+            "time": 23.125,
+            "seconds": 4.75
+          },
+          {
+            "selector": "#stock > div:nth-of-type(2)",
+            "text": "Sisa stok",
+            "fontPx": 24,
+            "time": 25.5,
+            "seconds": 2.375
+          },
+          {
+            "selector": "div.map-head",
+            "text": "Denah toko",
+            "fontPx": 24,
+            "time": 27.625,
+            "seconds": 8.375
+          },
+          {
+            "selector": "#sd1 > span:nth-of-type(1)",
+            "text": "1",
+            "fontPx": 24,
+            "time": 40.875,
+            "seconds": 2.375
+          },
+          {
+            "selector": "#sn1",
+            "text": "Menunggu",
+            "fontPx": 24,
+            "time": 40.875,
+            "seconds": 4.75
+          },
+          {
+            "selector": "#sd2 > span:nth-of-type(1)",
+            "text": "2",
+            "fontPx": 24,
+            "time": 40.875,
+            "seconds": 2.75
+          },
+          {
+            "selector": "#sn2",
+            "text": "Diproses",
+            "fontPx": 24,
+            "time": 40.875,
+            "seconds": 4.75
+          },
+          {
+            "selector": "#sd3 > span:nth-of-type(1)",
+            "text": "3",
+            "fontPx": 24,
+            "time": 40.875,
+            "seconds": 3
+          },
+          {
+            "selector": "#sn3",
+            "text": "Siap",
+            "fontPx": 24,
+            "time": 40.875,
+            "seconds": 4.75
+          },
+          {
+            "selector": "#sd4 > span:nth-of-type(1)",
+            "text": "4",
+            "fontPx": 24,
+            "time": 40.875,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#sn4",
+            "text": "Selesai",
+            "fontPx": 24,
+            "time": 40.875,
+            "seconds": 4.75
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "S",
+            "fontPx": 24.17,
+            "time": 1.125,
+            "seconds": 4.75
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(10) > span:nth-of-type(1)",
+            "text": "A",
+            "fontPx": 24.32,
+            "time": 3.25,
+            "seconds": 2
+          },
+          {
+            "selector": "#rak-C1",
+            "text": "C1",
+            "fontPx": 24.39,
+            "time": 28.75,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(7) > span:nth-of-type(1)",
+            "text": "L",
+            "fontPx": 24.68,
+            "time": 2.375,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(11) > span:nth-of-type(1)",
+            "text": "F",
+            "fontPx": 24.8,
+            "time": 3.625,
+            "seconds": 1.625
+          },
+          {
+            "selector": "#rak-B1",
+            "text": "B1",
+            "fontPx": 24.8,
+            "time": 28.5,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(14) > span:nth-of-type(1)",
+            "text": "R",
+            "fontPx": 25.03,
+            "time": 4.5,
+            "seconds": 0.75
+          },
+          {
+            "selector": "#s1-field > div:nth-of-type(13) > span:nth-of-type(1)",
+            "text": "N",
+            "fontPx": 25.14,
+            "time": 4.25,
+            "seconds": 0.875
+          },
+          {
+            "selector": "#rak-A1",
+            "text": "A1",
+            "fontPx": 25.18,
+            "time": 28.375,
+            "seconds": 4
+          },
+          {
+            "selector": "#inbox1 > span:nth-of-type(1)",
+            "text": "Chat toko",
+            "fontPx": 26,
+            "time": 0.5,
+            "seconds": 5.75
+          },
+          {
+            "selector": "div.item > div:nth-of-type(2) > b:nth-of-type(1)",
+            "text": "TWS Earbuds Pro",
+            "fontPx": 26,
+            "time": 35.875,
+            "seconds": 9.75
+          },
+          {
+            "selector": "span.amt",
+            "text": "Rp239.200",
+            "fontPx": 26,
+            "time": 35.875,
+            "seconds": 9.75
+          },
+          {
+            "selector": "#sub2a",
+            "text": "pesan belum dibalas",
+            "fontPx": 26.17,
+            "time": 54.375,
+            "seconds": 1.625
+          },
+          {
+            "selector": "#r1 > div:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "BK-2026-006",
+            "fontPx": 26.19,
+            "time": 47.25,
+            "seconds": 6.375
+          },
+          {
+            "selector": "#staff > div:nth-of-type(3) > div:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "BK-2026-005",
+            "fontPx": 26.19,
+            "time": 47.375,
+            "seconds": 6.25
+          },
+          {
+            "selector": "#staff > div:nth-of-type(4) > div:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "BK-2026-004",
+            "fontPx": 26.19,
+            "time": 47.5,
+            "seconds": 6.125
+          },
+          {
+            "selector": "#staff > div:nth-of-type(5) > div:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "BK-2026-003",
+            "fontPx": 26.19,
+            "time": 47.5,
+            "seconds": 6.125
+          },
+          {
+            "selector": "#p-desc",
+            "text": "Bluetooth 5.3 · tahan air IPX4 · baterai 24 jam",
+            "fontPx": 27,
+            "time": 22.625,
+            "seconds": 5.25
+          },
+          {
+            "selector": "div.num > small:nth-of-type(1)",
+            "text": "unit",
+            "fontPx": 27,
+            "time": 25.5,
+            "seconds": 2.375
+          },
+          {
+            "selector": "#rak-A2",
+            "text": "A2",
+            "fontPx": 27,
+            "time": 28.5,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#rak-B2",
+            "text": "B2",
+            "fontPx": 27,
+            "time": 28.625,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#rak-C2",
+            "text": "C2",
+            "fontPx": 27,
+            "time": 28.75,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#sub2b",
+            "text": "semua sudah jelas",
+            "fontPx": 27,
+            "time": 56.25,
+            "seconds": 3
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Stoknya tinggal berapa?\" (3 words) is on screen 0.96 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Stoknya tinggal berapa?",
+        "selector": "#s1-field > div:nth-of-type(13) > div:nth-of-type(1) > p:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1447.68,
+          "y": 483.34,
+          "width": 366.71000000000004,
+          "height": 48.80000000000001
+        },
+        "time": 4.141,
+        "words": 3,
+        "seconds": 0.961,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 3.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.125,
+            "opacity": 0.47,
+            "heightPx": 45
+          },
+          {
+            "time": 4.25,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 4.375,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 4.5,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 4.625,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 4.75,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 4.875,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 5,
+            "opacity": 0.68,
+            "heightPx": 49
+          },
+          {
+            "time": 5.125,
+            "opacity": 0.45,
+            "heightPx": 49
+          },
+          {
+            "time": 5.25,
+            "opacity": 0.25,
+            "heightPx": 49
+          },
+          {
+            "time": 5.375,
+            "opacity": 0.2,
+            "heightPx": 49
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Kok pesanan saya belum ada kabar?\" (6 words) is on screen 0.70 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Kok pesanan saya belum ada kabar?",
+        "selector": "#s1-field > div:nth-of-type(14) > div:nth-of-type(1) > p:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 112.56,
+          "y": 764.13,
+          "width": 530.31,
+          "height": 52.74000000000001
+        },
+        "time": 4.438,
+        "words": 6,
+        "seconds": 0.703,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 4.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.375,
+            "opacity": 0.18,
+            "heightPx": 48
+          },
+          {
+            "time": 4.5,
+            "opacity": 0.99,
+            "heightPx": 53
+          },
+          {
+            "time": 4.625,
+            "opacity": 1,
+            "heightPx": 53
+          },
+          {
+            "time": 4.75,
+            "opacity": 1,
+            "heightPx": 53
+          },
+          {
+            "time": 4.875,
+            "opacity": 1,
+            "heightPx": 53
+          },
+          {
+            "time": 5,
+            "opacity": 0.77,
+            "heightPx": 53
+          },
+          {
+            "time": 5.125,
+            "opacity": 0.51,
+            "heightPx": 53
+          },
+          {
+            "time": 5.25,
+            "opacity": 0.28,
+            "heightPx": 53
+          },
+          {
+            "time": 5.375,
+            "opacity": 0.2,
+            "heightPx": 53
+          },
+          {
+            "time": 5.5,
+            "opacity": 0.2,
+            "heightPx": 53
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Sari08.05\" (1 word) is on screen 0.13 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Sari08.05",
+        "selector": "#s1-field > div:nth-of-type(3) > div:nth-of-type(1) > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 683.83,
+          "y": 451.88,
+          "width": 123.90999999999997,
+          "height": 30.610000000000014
+        },
+        "time": 6.07,
+        "words": 1,
+        "seconds": 0.133,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 5.75,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 5.875,
+            "opacity": 0.99,
+            "heightPx": 29
+          },
+          {
+            "time": 6,
+            "opacity": 0.91,
+            "heightPx": 30
+          },
+          {
+            "time": 6.125,
+            "opacity": 0.74,
+            "heightPx": 31
+          },
+          {
+            "time": 6.25,
+            "opacity": 0.32,
+            "heightPx": 33
+          },
+          {
+            "time": 6.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.5,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Cari barang di toko…\" (4 words) is on screen 1.13 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Cari barang di toko…",
+        "selector": "#ph",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 509.11,
+          "y": 473.5,
+          "width": 418.80000000000007,
+          "height": 55.379999999999995
+        },
+        "time": 19.57,
+        "words": 4,
+        "seconds": 1.133,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 19.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.5,
+            "opacity": 0.32,
+            "heightPx": 54
+          },
+          {
+            "time": 19.625,
+            "opacity": 0.72,
+            "heightPx": 55
+          },
+          {
+            "time": 19.75,
+            "opacity": 0.94,
+            "heightPx": 56
+          },
+          {
+            "time": 19.875,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 20,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 20.25,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 20.375,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 20.5,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 20.625,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 20.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Diproses\" (1 word) is on screen 0.27 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Diproses",
+        "selector": "#sw2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1212,
+          "y": 721.11,
+          "width": 236.05999999999995,
+          "height": 73
+        },
+        "time": 43.438,
+        "words": 1,
+        "seconds": 0.266,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 43.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 43.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 43.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 43.5,
+            "opacity": 0.87,
+            "heightPx": 73
+          },
+          {
+            "time": 43.625,
+            "opacity": 0.96,
+            "heightPx": 73
+          },
+          {
+            "time": 43.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 43.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 44,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 520
+  },
+  "audio": {
+    "ok": false,
+    "errorCount": 48,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/vo.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#vo1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 2.6,
+        "timeRange": [
+          2.6,
+          6.1
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/vo.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#vo2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 6.2,
+        "timeRange": [
+          6.2,
+          10.95
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/vo.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#vo3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 12.3,
+        "timeRange": [
+          12.3,
+          19.15
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/vo.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#vo4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 20.45,
+        "timeRange": [
+          20.45,
+          26.35
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/vo.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#vo5",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 28.1,
+        "timeRange": [
+          28.1,
+          33.4
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/vo.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#vo6",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 36.35,
+        "timeRange": [
+          36.35,
+          44.6
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/vo.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#vo7",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 45.85,
+        "timeRange": [
+          45.85,
+          53.19
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/vo.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#vo8",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 54.33,
+        "timeRange": [
+          54.33,
+          58.22
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/vo.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#vo9",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 59.36,
+        "timeRange": [
+          59.36,
+          62.86
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/music.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#music",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 13.9,
+        "timeRange": [
+          13.9,
+          63.9
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-ping.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-ping1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0.25,
+        "timeRange": [
+          0.25,
+          1.05
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-ping.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-ping2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0.6,
+        "timeRange": [
+          0.6,
+          1.4
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-ping.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-ping3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0.95,
+        "timeRange": [
+          0.95,
+          1.75
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-ping.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-ping4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 1.3,
+        "timeRange": [
+          1.3,
+          2.1
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-ping.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-ping5",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 1.6,
+        "timeRange": [
+          1.6,
+          2.4000000000000004
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-ping.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-ping6",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 1.9,
+        "timeRange": [
+          1.9,
+          2.7
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-ping.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-ping7",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 2.2,
+        "timeRange": [
+          2.2,
+          3
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-ping.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-ping8",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 2.8,
+        "timeRange": [
+          2.8,
+          3.5999999999999996
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-ping.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-ping9",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 3.75,
+        "timeRange": [
+          3.75,
+          4.55
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-ping.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-ping10",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 4.35,
+        "timeRange": [
+          4.35,
+          5.1499999999999995
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-whoosh.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-whoosh1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 5.65,
+        "timeRange": [
+          5.65,
+          6.550000000000001
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-tick.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-tick1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 6.4,
+        "timeRange": [
+          6.4,
+          6.9
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-tick.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-tick2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 7.4,
+        "timeRange": [
+          7.4,
+          7.9
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-tick.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-tick3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 8.7,
+        "timeRange": [
+          8.7,
+          9.2
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-snap.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-snap1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 11.55,
+        "timeRange": [
+          11.55,
+          12.05
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-riser.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-riser",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 12.1,
+        "timeRange": [
+          12.1,
+          13.9
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-impact.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-impact",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 13.88,
+        "timeRange": [
+          13.88,
+          15.38
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-whoosh.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-whoosh2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 19.2,
+        "timeRange": [
+          19.2,
+          20.099999999999998
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-typing.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-typing",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 20.69,
+        "timeRange": [
+          20.69,
+          21.89
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-pop.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-pop1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 24.55,
+        "timeRange": [
+          24.55,
+          25.05
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-pop.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-pop2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 25.5,
+        "timeRange": [
+          25.5,
+          26
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-snap.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-snap2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 26.25,
+        "timeRange": [
+          26.25,
+          26.75
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-whoosh.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-whoosh3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 27.25,
+        "timeRange": [
+          27.25,
+          28.15
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-chime.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-chime1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 31.28,
+        "timeRange": [
+          31.28,
+          32.480000000000004
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-whoosh.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-whoosh4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 35.5,
+        "timeRange": [
+          35.5,
+          36.4
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-tick.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-tick4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 37.62,
+        "timeRange": [
+          37.62,
+          38.12
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-tick.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-tick5",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 39.05,
+        "timeRange": [
+          39.05,
+          39.55
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-pop.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-pop3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 40.15,
+        "timeRange": [
+          40.15,
+          40.65
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-pop.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-pop4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 44.05,
+        "timeRange": [
+          44.05,
+          44.55
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-whoosh.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-whoosh5",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 45.15,
+        "timeRange": [
+          45.15,
+          46.05
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-pop.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-pop5",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 48.18,
+        "timeRange": [
+          48.18,
+          48.68
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-snap.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-snap3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 52.2,
+        "timeRange": [
+          52.2,
+          52.7
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-whoosh.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-whoosh6",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 53.5,
+        "timeRange": [
+          53.5,
+          54.4
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-tick.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-tick6",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 54.95,
+        "timeRange": [
+          54.95,
+          55.45
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-tick.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-tick7",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 55.3,
+        "timeRange": [
+          55.3,
+          55.8
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-pop.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-pop6",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 55.9,
+        "timeRange": [
+          55.9,
+          56.4
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-impact-b.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-impact2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 59.3,
+        "timeRange": [
+          59.3,
+          60.8
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/sfx-chime.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#fx-chime2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 61.25,
+        "timeRange": [
+          61.25,
+          62.45
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
