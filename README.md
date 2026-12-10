@@ -124,10 +124,23 @@ sendiri dan hapus akun contoh.
 
 ### Reset kata sandi lewat email
 
-Untuk database yang sudah ada, jalankan migrasi `backend/db/migrasi/2026-12-01-lupa-sandi.sql` sebelum memperbarui aplikasi.
-Isi `RESET_APP_URL` dengan alamat publik HTTPS aplikasi, `RESET_EMAIL_FROM` dengan pengirim dari domain terverifikasi di Resend,
-dan `RESEND_API_KEY` dengan kunci pengiriman. Fitur ini menggunakan ekstensi PHP `curl` yang sudah ada di image Docker.
-Nonaktifkan pelacakan klik untuk domain pengirim agar tautan reset dikirim langsung.
+1. Tambahkan domain pengirim di Resend dan verifikasi lewat DNS. Matikan **Click Tracking** pada domain itu agar tautan reset dikirim langsung. [Panduan domain Resend](https://resend.com/docs/dashboard/domains/introduction)
+2. Buat API key dengan izin **Sending access**. Simpan di `.env` untuk Docker atau pengembangan lokal, atau di pengaturan environment layanan hosting. [Panduan API key Resend](https://resend.com/docs/dashboard/api-keys/introduction)
+
+   ```env
+   RESET_APP_URL=https://sortik.example.com
+   RESET_EMAIL_FROM=Sortik <reset@notifikasi.example.com>
+   RESEND_API_KEY=
+   ```
+
+   Ganti alamat contoh dengan URL aplikasi dan alamat dari domain pengirim terverifikasi. Untuk produksi, pakai URL publik HTTPS tanpa path. Untuk PHP lokal, pakai `http://127.0.0.1:8080`. Docker pengembangan otomatis memakai `http://localhost:8081` supaya tautan membuka aplikasi pengembangan.
+3. Untuk database yang dibuat sebelum fitur reset, jalankan `backend/db/migrasi/2026-12-01-lupa-sandi.sql`. Database baru sudah mendapat kolom reset dari skema awal. Fitur ini memerlukan ekstensi PHP `curl` yang tersedia di image Docker.
+4. Muat ulang konfigurasi aplikasi. Untuk Docker pengembangan, jalankan `docker compose -f docker-compose.dev.yml up -d app`. Untuk Docker produksi, jalankan `docker compose up -d app` di server produksi.
+5. Daftarkan akun uji Sortik dengan alamat email yang bisa kamu buka, lalu pilih **Lupa kata sandi?** di halaman masuk. Buka tautan dari email, buat kata sandi baru, lalu coba masuk. Jika email belum tiba, periksa folder spam dan status pengiriman di dasbor Resend.
+
+Untuk uji coba sebelum punya domain, gunakan `RESET_EMAIL_FROM=onboarding@resend.dev` dan daftarkan akun Sortik dengan email yang sama dengan akun Resend. Pengirim uji ini hanya bisa mengirim ke alamat tersebut. [Batas pengirim uji Resend](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain)
+
+Saat akun aktif meminta reset, server membuat token acak dan menyimpan hash-nya di PostgreSQL. Resend mengirim token asli di tautan yang berlaku 30 menit. Setelah pengguna menyimpan kata sandi baru, server menonaktifkan token dan sesi login lama. Formulir permintaan memberi respons yang sama untuk alamat terdaftar dan tidak terdaftar.
 
 ### Akun awal
 

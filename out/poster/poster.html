@@ -1,0 +1,827 @@
+<!doctype html>
+<!--
+  SORTIK poster, A2 portrait (420 x 594 mm).
+  Edit the copy directly in this file. Anything still to be filled in is marked with class="isi"
+  (dashed magenta box); `npm run build` lists every remaining marker before rendering.
+  The store diorama in the hero is drawn by the script at the bottom from the seed floor plan (Lantai 1).
+  Build: npm run build  ->  sortik-poster-A2.pdf + sortik-poster-A2.png (150 dpi)
+-->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Poster SORTIK (A2)</title>
+<style>
+  /* Bahnschrift: DIN-style signage face that ships with Windows; variable weight + width. */
+  @font-face {
+    font-family: "Rambu";
+    src: local("Bahnschrift");
+    font-weight: 300 700;
+    font-stretch: 75% 100%;
+  }
+  @page { size: 420mm 594mm; margin: 0; }
+
+  :root {
+    --navy: #14213d;
+    --navy-dalam: #0f1a31;
+    --biru: #22426b;
+    --biru-muda: #edf1f6;
+    --oranye: #e2611c;
+    --tinta: #17202c;
+    --tinta-2: #444c58;
+    --tinta-3: #6b7280;
+    --garis: #e4e0d7;
+    --latar: #f3f1ec;
+    --kertas: #fffefb;
+    --isi: #c2185b;
+
+    --rambu: "Rambu", "Bahnschrift", "DIN Alternate", "Segoe UI", sans-serif;
+    --teks: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --tepi: 22mm;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #cfccc4; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @media print { html, body { background: none; } }
+  img { display: block; }
+
+  .poster {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 420mm;
+    height: 594mm;
+    overflow: hidden;
+    color: var(--tinta);
+    font-family: var(--teks);
+    font-size: 15pt;
+    line-height: 1.4;
+    background-color: var(--latar);
+  }
+
+  h1, h2, h3 { font-family: var(--rambu); font-weight: 600; font-stretch: 87.5%; }
+  p { text-wrap: pretty; }
+
+  /* ---------- markers for data that still has to be filled in ---------- */
+  .isi {
+    display: inline-block;
+    padding: .8mm 2.6mm;
+    font-family: var(--teks);
+    font-size: 12.5pt;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--isi);
+    background: rgba(194, 24, 91, .07);
+    border: .45mm dashed var(--isi);
+    border-radius: 1.2mm;
+  }
+  .hero .isi { color: #ffa3c8; background: rgba(255, 163, 200, .08); border-color: #ffa3c8; }
+
+  /* ================= HERO: the store, seen from above ================= */
+  .hero {
+    position: relative;
+    flex: none;
+    height: 322mm;
+    overflow: hidden;
+    color: var(--kertas);
+    background:
+      radial-gradient(ellipse 150mm 105mm at 256mm 218mm, rgba(64, 98, 156, .3), transparent 70%),
+      var(--navy);
+  }
+
+  .kop {
+    position: absolute;
+    top: 13mm;
+    left: var(--tepi);
+    right: var(--tepi);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .inst { display: flex; align-items: center; gap: 4.5mm; }
+  .logo-inst { width: 16mm; height: 16mm; object-fit: contain; }
+  span.logo-inst { display: grid; place-items: center; padding: 0; font-size: 9pt; text-align: center; border-radius: 50%; }
+  .inst-nama, .tim-nama { font-family: var(--rambu); font-size: 18pt; font-weight: 600; line-height: 1.15; }
+  .inst-sub, .tim-sub { font-size: 12.5pt; line-height: 1.35; color: rgba(255, 254, 251, .68); }
+  .tim { text-align: right; }
+
+  .judul { position: absolute; top: 47mm; left: var(--tepi); }
+  .wordmark { width: 150mm; height: auto; }
+  .kepanjangan {
+    margin-top: 4mm;
+    font-family: var(--rambu);
+    font-size: 19pt;
+    font-weight: 350;
+    letter-spacing: .03em;
+    color: rgba(255, 254, 251, .64);
+  }
+  h1 {
+    margin-top: 10mm;
+    font-size: 74pt;
+    font-weight: 700;
+    font-stretch: 80%;
+    line-height: .94;
+    padding-bottom: .08em;
+    letter-spacing: -.004em;
+    color: #fff;
+  }
+
+  .lead {
+    position: absolute;
+    left: var(--tepi);
+    top: 258mm;
+    width: 124mm;
+    font-family: "Segoe UI Variable Display", var(--teks);
+    font-size: 16.5pt;
+    line-height: 1.45;
+    color: rgba(255, 254, 251, .8);
+  }
+  .lead b { font-weight: 600; color: #fff; }
+
+  .diorama { position: absolute; display: block; overflow: visible; }
+  .diorama text { font-family: var(--rambu); }
+
+  .callout {
+    position: absolute;
+    padding: 3.2mm 5mm 3.4mm;
+    color: var(--navy);
+    background: var(--kertas);
+    border-radius: 2.6mm;
+    box-shadow: 0 3mm 9mm rgba(4, 9, 20, .45);
+    transform: translateY(-50%);
+    white-space: nowrap;
+  }
+  .callout::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -2.2mm;
+    width: 4.4mm;
+    height: 4.4mm;
+    background: var(--kertas);
+    border-radius: .6mm;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .co-nama { font-family: var(--rambu); font-size: 18pt; font-weight: 600; line-height: 1.15; }
+  .co-info { margin-top: .6mm; font-size: 12.5pt; line-height: 1.3; color: var(--tinta-2); }
+  .co-info b { color: var(--oranye); font-weight: 700; }
+
+  .hp {
+    position: absolute;
+    right: 15mm;
+    top: 168mm;
+    width: 56mm;
+    padding: 1.8mm;
+    background: #0b1428;
+    border: .35mm solid rgba(255, 254, 251, .22);
+    border-radius: 9mm;
+    box-shadow: 0 6mm 16mm rgba(4, 9, 20, .55);
+  }
+  .hp img { width: 100%; height: auto; border-radius: 7.4mm; }
+
+  /* ================= ROLES: problem, solution, features ================= */
+  .peran-peran {
+    display: grid;
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 13mm;
+    padding: 15mm var(--tepi) 14mm;
+    background-image:
+      linear-gradient(rgba(34, 66, 107, .05) .25mm, transparent .25mm),
+      linear-gradient(90deg, rgba(34, 66, 107, .05) .25mm, transparent .25mm);
+    background-size: 10mm 10mm;
+    background-position: var(--tepi) 0;
+  }
+  .peran { display: flex; flex-direction: column; min-height: 0; }
+  .peran-kepala { display: flex; align-items: center; gap: 4mm; }
+  .ikon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 12.5mm;
+    height: 12.5mm;
+    color: #fff;
+    background: var(--navy);
+    border-radius: 3mm;
+  }
+  .ikon svg { width: 6.6mm; height: 6.6mm; stroke-width: 2; }
+  .peran h2 { font-size: 30pt; line-height: 1; color: var(--navy); }
+
+  .ms {
+    display: grid;
+    grid-template-columns: 19mm 1fr;
+    row-gap: 2.6mm;
+    margin-top: 5.5mm;
+    font-size: 14pt;
+    line-height: 1.38;
+  }
+  .ms dt { padding-top: .5mm; font-size: 11.5pt; font-weight: 700; line-height: 1.6; color: var(--tinta-3); }
+  .ms dt.solusi { color: var(--navy); }
+  .ms dd.m { color: var(--tinta-2); }
+  .ms dd.s { font-weight: 600; color: var(--navy); }
+
+  .tumpuk { position: relative; flex: 1; min-height: 0; margin: 7mm 0 6mm; }
+  .bingkai {
+    position: absolute;
+    overflow: hidden;
+    background: var(--kertas);
+    border: .3mm solid #d8d2c6;
+    border-radius: 2.6mm;
+  }
+  .bingkai.utama { top: 0; left: 0; width: 76mm; height: 88mm; box-shadow: 0 2mm 6mm rgba(20, 33, 61, .12); }
+  .bingkai.utama img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .bingkai.kedua { right: 0; bottom: 0; width: 56mm; box-shadow: 0 4mm 12mm rgba(20, 33, 61, .28); }
+  .bingkai.kedua img { width: 100%; height: auto; }
+
+  .fitur { display: grid; row-gap: 2.4mm; list-style: none; font-size: 14pt; line-height: 1.3; }
+  .fitur li { display: flex; align-items: center; gap: 3mm; }
+  .fitur svg { flex: none; width: 6mm; height: 6mm; color: var(--biru); stroke-width: 2.1; }
+
+  /* ================= TRY IT ================= */
+  .coba {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: 62mm;
+    padding: 0 var(--tepi);
+    color: var(--kertas);
+    background: var(--navy);
+  }
+  .coba .tanda { flex: none; width: 30mm; height: 30mm; margin-right: 10mm; }
+  .coba h2 { font-size: 38pt; line-height: 1; color: #fff; }
+  .coba-url { margin-top: 3mm; font-family: var(--rambu); font-size: 24pt; font-weight: 600; line-height: 1.1; color: #ff9a5f; }
+  .coba p.ket { margin-top: 2.4mm; font-size: 14pt; color: rgba(255, 254, 251, .72); }
+  .qr { flex: none; width: 46mm; height: 46mm; margin-left: auto; background: #fff; border-radius: 3mm; }
+  .qr svg { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="kop">
+      <div class="inst">
+        <span class="logo-inst isi" data-logo data-isi="Logo Polinema: simpan sebagai img/logo-polinema.png">Logo Polinema</span>
+        <div>
+          <div class="inst-nama">Politeknik Negeri Malang</div>
+          <div class="inst-sub">Jurusan Teknologi Informasi</div>
+        </div>
+      </div>
+      <div class="tim">
+        <div class="tim-nama">Tim Rak</div>
+        <div class="tim-sub">Fadhil, Bebe, Averose, dan Hafidz</div>
+        <div class="tim-sub">Kelas 2G-TI, D-IV Teknik Informatika</div>
+      </div>
+    </div>
+
+    <div class="judul">
+      <img class="wordmark" src="../../public/assets/img/sortik-logo-white.svg" alt="SORTIK">
+      <p class="kepanjangan">Sistem Sortir dan Katalog Elektronik</p>
+      <h1>Cari barangnya,<br>lihat raknya.</h1>
+    </div>
+
+    <!-- illustrative store layout, drawn by gambarDiorama() -->
+    <svg class="diorama" id="diorama" role="img" aria-label="Maket 3D toko elektronik: tiga baris gondola berkode A1 sampai C4, rak dinding D1 sampai D5, dinding TV, meja demo, etalase kamera, kasir, dan jalur dari pintu masuk ke rak A2"></svg>
+
+    <div class="callout" id="callout">
+      <div class="co-nama">TWS Earbuds Pro</div>
+      <div class="co-info"><b>Rak A2</b>, stok 25 unit</div>
+    </div>
+
+    <p class="lead"><b>SORTIK</b> adalah katalog online toko elektronik yang menunjukkan stok, harga, dan letak rak setiap barang di denah toko. Staf dan pemilik toko mengurus pesanan, stok, dan keuangan di aplikasi yang sama.</p>
+
+    <div class="hp"><img src="img/produk-hp.png" alt="Halaman produk TWS Earbuds Pro di ponsel, menunjukkan Rak A2"></div>
+  </header>
+
+  <!-- ============ ROLES: problem -> solution -> features (real screenshots, dev seed data) ============ -->
+  <section class="peran-peran">
+    <article class="peran">
+      <div class="peran-kepala"><span class="ikon"><i data-lucide="smartphone"></i></span><h2>Pembeli</h2></div>
+      <dl class="ms">
+        <dt>Masalah</dt><dd class="m">Harus datang atau chat dulu untuk tahu barangnya ada, lalu mencari sendiri di rak.</dd>
+        <dt class="solusi">Solusi</dt><dd class="s">Stok, harga, dan letak rak dicek dari ponsel sebelum berangkat.</dd>
+      </dl>
+      <div class="tumpuk">
+        <div class="bingkai utama"><img src="img/cari.png" alt="Hasil pencarian barang yang disaring ke rak A2"></div>
+        <div class="bingkai kedua"><img src="img/status.png" style="object-view-box: inset(30px 21px 716px 20px)" alt="Status pesanan: Menunggu, Diproses, Siap, Selesai"></div>
+      </div>
+      <ul class="fitur">
+        <li><i data-lucide="search"></i>Cari barang dan saring per rak</li>
+        <li><i data-lucide="shopping-bag"></i>Pesan, lalu ambil di toko atau diantar</li>
+        <li><i data-lucide="package-check"></i>Pantau status sampai pesanan selesai</li>
+      </ul>
+    </article>
+
+    <article class="peran">
+      <div class="peran-kepala"><span class="ikon"><i data-lucide="clipboard-list"></i></span><h2>Staf toko</h2></div>
+      <dl class="ms">
+        <dt>Masalah</dt><dd class="m">Pesanan dari chat dan kasir dicatat terpisah, sehingga stok sering selisih.</dd>
+        <dt class="solusi">Solusi</dt><dd class="s">Satu antrean pesanan. Stok dicadangkan saat pesan dan kembali bila batal.</dd>
+      </dl>
+      <div class="tumpuk">
+        <div class="bingkai utama"><img src="img/antrean.png" alt="Antrean pesanan staf"></div>
+        <div class="bingkai kedua"><img src="img/tata-rak.png" style="object-view-box: inset(40px 433px 794px 30px)" alt="Editor denah dan rak"></div>
+      </div>
+      <ul class="fitur">
+        <li><i data-lucide="clipboard-check"></i>Konfirmasi bayar dan majukan status</li>
+        <li><i data-lucide="map-pin"></i>Setiap barang pesanan menunjukkan raknya</li>
+        <li><i data-lucide="layout-grid"></i>Atur denah lantai dan posisi rak</li>
+      </ul>
+    </article>
+
+    <article class="peran">
+      <div class="peran-kepala"><span class="ikon"><i data-lucide="store"></i></span><h2>Pemilik toko</h2></div>
+      <dl class="ms">
+        <dt>Masalah</dt><dd class="m">Laba baru ketahuan setelah merekap nota satu per satu.</dd>
+        <dt class="solusi">Solusi</dt><dd class="s">Laporan keuangan dihitung langsung dari pesanan dan pengeluaran.</dd>
+      </dl>
+      <div class="tumpuk">
+        <div class="bingkai utama"><img src="img/keuangan.png" alt="Ringkasan keuangan dan arus kas bulanan"></div>
+        <div class="bingkai kedua"><img src="img/barang.png" style="object-view-box: inset(50px 723px 110px 30px)" alt="Kelola barang dengan filter stok menipis"></div>
+      </div>
+      <ul class="fitur">
+        <li><i data-lucide="chart-column"></i>Pendapatan, piutang, dan laba bersih</li>
+        <li><i data-lucide="package"></i>Stok menipis dan habis langsung terlihat</li>
+        <li><i data-lucide="download"></i>Unduh laporan sebagai CSV atau PDF</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ============ TRY IT ============ -->
+  <footer class="coba">
+    <svg class="tanda" viewBox="6 6 52 52" aria-hidden="true">
+      <path fill="#fffefb" d="M18 8H27A3 3 0 0 1 30 11V53A3 3 0 0 1 27 56H18A10 10 0 0 1 8 46V18A10 10 0 0 1 18 8Z"/>
+      <path fill="#fffefb" d="M37 8H46A10 10 0 0 1 56 18V27A3 3 0 0 1 53 30H37A3 3 0 0 1 34 27V11A3 3 0 0 1 37 8Z"/>
+      <path fill="#e2611c" d="M37 34H53A3 3 0 0 1 56 37V46A10 10 0 0 1 46 56H37A3 3 0 0 1 34 53V37A3 3 0 0 1 37 34Z"/>
+    </svg>
+    <div>
+      <h2>Coba SORTIK sekarang</h2>
+      <p class="coba-url" id="qr-teks">sortik.web.id</p>
+      <p class="ket">Pindai kode QR dengan kamera ponsel. Langsung jalan di browser, tanpa instal.</p>
+    </div>
+    <div class="qr" id="qr" role="img" aria-label="Kode QR ke aplikasi SORTIK"></div>
+  </footer>
+</main>
+
+<script src="../../public/assets/js/core/qr.js"></script>
+<script src="../../public/assets/vendor/lucide.min.js"></script>
+<script>
+  /* QR target: the live app. Swap for the promo video URL if the team has one. */
+  const QR_URL = "https://sortik.web.id/";
+  const QR_TEKS = "sortik.web.id";
+
+  function gambarQr() {
+    const m = qrMatriks(QR_URL);
+    const n = m.length, tepi = 3;
+    let d = "";
+    m.forEach((baris, y) => baris.forEach((gelap, x) => { if (gelap) d += `M${x} ${y}h1v1h-1z`; }));
+    document.getElementById("qr").innerHTML =
+      `<svg viewBox="${-tepi} ${-tepi} ${n + tepi * 2} ${n + tepi * 2}" shape-rendering="crispEdges">` +
+      `<path d="${d}" fill="#14213d"/></svg>`;
+    document.getElementById("qr-teks").textContent = QR_TEKS;
+  }
+
+  /* ---------- Store diorama: an illustrative electronics store, cut away and seen in isometric ---------- */
+  const LANTAI = { w: 24, d: 18, pintu: [8.5, 11.5] };
+
+  // Fixtures are drawn in a local frame: u runs along the fixture, v crosses it toward the stocked face.
+  // arah "x": runs along x and faces +y; arah "y": runs along y and faces +x.
+  // x, y: back corner on the floor; p: length along u; l: depth along v.
+  // Shop floor: three rows of double-sided gondolas (A, B, C), four per row, split by a main aisle
+  // in line with the door (x 8.6-11.4). Wall bays (D) run along the back and left walls.
+  const BARIS = [2.2, 5.8, 9.4];
+  const KOLOM = [2, 5.3, 11.4, 14.7];
+  const ISI = ["hp", "audio", "komputer", "konsol", "aksesori", "kamera", "laptop", "hp", "audio", "aksesori", "konsol", "komputer"];
+  const RAK = BARIS.flatMap((y, i) => KOLOM.map((x, j) => {
+    const id = "ABC"[i] + (j + 1);
+    return { id, x, y, p: 3.3, l: 1.6, arah: "x", isi: ISI[i * 4 + j], dicari: id === "A2" };
+  }));
+  const RAK_DINDING = [
+    { id: "D1", x: .6, y: 0, p: 3.9, arah: "x", isi: "komputer" },
+    { id: "D2", x: 4.5, y: 0, p: 3.9, arah: "x", isi: "laptop" },
+    { id: "D3", x: 0, y: 1, p: 4, arah: "y", isi: "aksesori" },
+    { id: "D4", x: 0, y: 5, p: 4, arah: "y", isi: "komputer" },
+    { id: "D5", x: 0, y: 9, p: 4, arah: "y", isi: "aksesori" },
+    { x: 0, y: 13.4, p: 3.8, arah: "y", isi: "aksesori" },
+  ];
+  const MEJA = [
+    { x: 20.2, y: 4.6, p: 4.2, l: 1.3, arah: "y", isi: "laptop" },
+    { x: 20.2, y: 9.6, p: 4.2, l: 1.3, arah: "y", isi: "hp" },
+  ];
+  const ETALASE = { x: 14.2, y: 15, p: 5, l: 1.1, arah: "x" };
+  const KASIR = { x: 1, y: 14, p: 6 };
+  const PROMO = { x: 11.8, y: 13.6 };
+  const RUTE = [[10, 17.55], [10, 4.85], [6.95, 4.85], [6.95, 4.4]]; // door -> rack A2
+
+  // Placement in the hero, in mm: floor corner (0,0) lands at (TX, TY); one floor cell is C mm.
+  const C = 8.6, TX = 216, TY = 122;
+  const H_RAK = 1.15, H_DINDING = 2.0, TEBAL = 0.5, DINDING = 0.3;
+
+  const K = Math.cos(Math.PI / 6);
+  const iso = (x, y, z = 0) => [(x - y) * K, (x + y) / 2 - z];
+  const titik = (...ps) => ps.map((p) => iso(...p).map((n) => n.toFixed(3)).join(",")).join(" ");
+  const bidang = (isi, ...ps) => `<polygon points="${titik(...ps)}" fill="${isi}"/>`;
+  const garis = (warna, lebar, ...ps) =>
+    `<polyline points="${titik(...ps)}" fill="none" stroke="${warna}" stroke-width="${lebar}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const datar = (x, y, z) => { const [X, Y] = iso(x, y, z); return `matrix(${K} .5 ${-K} .5 ${X} ${Y})`; };
+  // Vertical planes: tegak faces +y (text runs along +x), tegakX faces +x (text runs along -y, so it is not mirrored).
+  const tegak = (x, y, z) => { const [X, Y] = iso(x, y, z); return `matrix(${K} .5 0 1 ${X.toFixed(3)} ${Y.toFixed(3)})`; };
+  const tegakX = (x, y, z) => { const [X, Y] = iso(x, y, z); return `matrix(${K} -.5 0 1 ${X.toFixed(3)} ${Y.toFixed(3)})`; };
+  const kePoster = (x, y, z = 0) => { const [X, Y] = iso(x, y, z); return [TX + X * C, TY + Y * C]; };
+
+  // Colour helpers: f > 0 mixes toward white, f < 0 toward black. Light falls from the upper left,
+  // so tops are lightest, +y faces carry the base colour and +x faces sit in shade.
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const ubah = (h, f) => `rgb(${rgb(h).map((v) => Math.round(f > 0 ? v + (255 - v) * f : v * (1 + f))).join(",")})`;
+  const nada = (h) => ({ atas: ubah(h, 0.25), depan: h, samping: ubah(h, -0.24) });
+  const acak = (benih) => { let s = benih; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
+
+  // Axis-aligned box; only the three faces turned to the viewer (+y, +x, top) are drawn.
+  function balok(x0, y0, z0, x1, y1, z1, w) {
+    const c = typeof w === "string" ? nada(w) : w;
+    return bidang(c.depan, [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1])
+         + bidang(c.samping, [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1])
+         + bidang(c.atas, [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]);
+  }
+  // Text on a floor-level surface (reads along +x) or on a vertical face.
+  const tulis = (tf, teks, ukuran, isi, tebal = 600) =>
+    `<text transform="${tf}" font-size="${ukuran}" font-weight="${tebal}" text-anchor="middle" dominant-baseline="central" fill="${isi}">${teks}</text>`;
+
+  // Local frame of a fixture. Colours are one hex or { atas, muka: stocked face, ujung: end face }.
+  function bingkai(ox, oy, arah) {
+    const sx = arah === "x";
+    const P = (u, v, z) => (sx ? [ox + u, oy + v, z] : [ox + v, oy + u, z]);
+    const warna = (w) => {
+      const c = typeof w === "string" ? { atas: ubah(w, .25), muka: w, ujung: ubah(w, -.24) } : w;
+      return sx ? { atas: c.atas, depan: c.muka, samping: c.ujung } : { atas: c.atas, depan: c.ujung, samping: c.muka };
+    };
+    return {
+      P,
+      bid: (isi, ...ps) => bidang(isi, ...ps.map((p) => P(...p))),
+      garis: (w, lebar, ...ps) => garis(w, lebar, ...ps.map((p) => P(...p))),
+      blok: (u0, v0, z0, u1, v1, z1, w) => {
+        const [x0, y0] = P(u0, v0), [x1, y1] = P(u1, v1);
+        return balok(x0, y0, z0, x1, y1, z1, warna(w));
+      },
+      muka: (u, v, z) => (sx ? tegak : tegakX)(...P(u, v, z)),
+    };
+  }
+  const tapak = ({ x, y, p, l, arah }) => (arah === "x" ? { x0: x, y0: y, x1: x + p, y1: y + l } : { x0: x, y0: y, x1: x + l, y1: y + p });
+
+  const PANEL = { atas: "#e4e8ed", muka: "#cfd5dd", ujung: "#b3bbc7" };
+  const PUNGGUNG = { atas: "#c2c8d1", muka: "#d6dbe2", ujung: "#bcc3cd" };
+  const LIS = { atas: "#dfe3e8", muka: "#7f8a9c", ujung: "#6a7588" };
+  const LIS_DICARI = { atas: "#ffb184", muka: "#e2611c", ujung: "#b34811" };
+  const DEK = { atas: "#dfe3e8", muka: "#33405a", ujung: "#262f45" };
+  const PAPAN = { atas: "#3a4b70", muka: "#14213d", ujung: "#0d1730" };
+  const PAPAN_DICARI = { atas: "#ff9a5f", muka: "#e2611c", ujung: "#b34811" };
+  const DAUN_MEJA = { atas: "#fbfaf7", muka: "#d9d4c9", ujung: "#bdb7ab" };
+  const STAF = { baju: "#1d2f55", celana: "#2b3240" };
+
+  // Retail packs. w: along the shelf, h: height, p: depth. Print: pita (band), layar (screen), lensa.
+  const BARANG = {
+    hp: [
+      { w: .2, h: .28, p: .72, c: "#f3f2ee", pita: "#2b2f37" },
+      { w: .2, h: .28, p: .72, c: "#262a31", pita: "#8a94a6" },
+      { w: .2, h: .28, p: .72, c: "#f3f2ee", pita: "#8fb0da" },
+      { w: .3, h: .16, p: .72, c: "#3f6fb5", pita: "#f3f2ee" },
+    ],
+    audio: [
+      { w: .4, h: .3, p: .72, c: "#262a31", pita: "#c9ccd2" },
+      { w: .4, h: .3, p: .72, c: "#e7e4dc", pita: "#262a31" },
+      { w: .2, h: .2, p: .72, c: "#f3f2ee", pita: "#5b6475" },
+      { w: .2, h: .2, p: .72, c: "#5b6475", pita: "#f3f2ee" },
+    ],
+    konsol: [
+      { w: .22, h: .15, p: .72, c: "#2b2f37", pita: "#3f6fb5" },
+      { w: .4, h: .24, p: .72, c: "#f1f2f4", pita: "#2b2f37" },
+      { w: .13, h: .19, p: .14, c: "#2f62b0" },
+      { w: .13, h: .19, p: .14, c: "#2a8a57" },
+    ],
+    kamera: [ // camera bodies, lenses, tripods
+      { w: .3, h: .25, p: .62, c: "#22252b", lensa: "#6b7484" },
+      { w: .3, h: .25, p: .62, c: "#efeee9", lensa: "#2b2f37" },
+      { w: .17, h: .27, p: .62, c: "#2b2f37", pita: "#9aa4b4" },
+    ],
+    laptop: [ // boxed notebooks, stacked flat
+      { w: .72, h: .09, p: .6, c: "#2f343d", tumpuk: 3 },
+      { w: .72, h: .09, p: .6, c: "#c9ccd3", tumpuk: 2 },
+      { w: .72, h: .09, p: .6, c: "#4a6fa5", tumpuk: 3 },
+    ],
+    aksesori: [ // cases, chargers, cables
+      { w: .14, h: .2, p: .3, c: "#2b2f37" },
+      { w: .12, h: .18, p: .3, c: "#f1f2f4", pita: "#3f6fb5" },
+      { w: .18, h: .14, p: .3, c: "#3f6fb5" },
+      { w: .1, h: .22, p: .3, c: "#6b7484" },
+    ],
+    komputer: [ // keyboards, mice, routers
+      { w: .46, h: .09, p: .3, c: "#2b2f37", tumpuk: 2 },
+      { w: .16, h: .12, p: .3, c: "#f1f2f4", pita: "#2b2f37" },
+      { w: .3, h: .2, p: .3, c: "#e7e4dc", pita: "#5b6475" },
+      { w: .22, h: .26, p: .3, c: "#3a4256" },
+    ],
+  };
+
+  function kemasan(F, b, u, vd, z) {
+    const n = b.tumpuk || 1, v0 = vd - b.p, u1 = u + b.w, t = (f) => z + b.h * f;
+    let s = "";
+    for (let k = 0; k < n; k++) s += F.blok(u, v0, z + k * b.h, u1, vd, z + (k + 1) * b.h - (n > 1 ? .014 : 0), b.c);
+    if (b.pita) s += F.bid(b.pita, [u, vd, t(.62)], [u1, vd, t(.62)], [u1, vd, t(.78)], [u, vd, t(.78)]);
+    if (b.layar) s += F.bid(b.layar, [u + b.w * .1, vd, t(.2)], [u1 - b.w * .1, vd, t(.2)], [u1 - b.w * .1, vd, t(.84)], [u + b.w * .1, vd, t(.84)]);
+    if (b.lensa) s += `<circle r="${(b.h * .28).toFixed(3)}" fill="${b.lensa}" transform="${F.muka(u + b.w / 2, vd, t(.46))}"/>`;
+    return s;
+  }
+
+  // Fills one shelf from u0 to u1 with runs of 2 to 4 identical packs, cut to the shelf depth (vd - vMin).
+  function isiRak(F, daftar, rnd, z, u0, u1, vd, vMin) {
+    let s = "", u = u0;
+    while (u < u1) {
+      const b = { ...daftar[Math.floor(rnd() * daftar.length)] };
+      b.p = Math.min(b.p, vd - vMin);
+      for (let k = 0, n = 2 + Math.floor(rnd() * 3); k < n && u + b.w <= u1; k++) { s += kemasan(F, b, u, vd, z); u += b.w + .03; }
+      u += .1;
+    }
+    return s;
+  }
+
+  // Display laptop: lid hinged at the back of the base, leaning away from the shopper.
+  function laptopBuka(F, u, vd, z) {
+    const w = .62, vb = vd - .42, zt = z + .04;
+    return F.bid("#2a2e36", [u, vb, zt], [u + w, vb, zt], [u + w, vb - .1, zt + .4], [u, vb - .1, zt + .4])
+         + F.bid("url(#layar)", [u + .035, vb - .006, zt + .035], [u + w - .035, vb - .006, zt + .035], [u + w - .035, vb - .094, zt + .37], [u + .035, vb - .094, zt + .37])
+         + F.blok(u, vb, z, u + w, vd, zt, { atas: "#d5d9df", muka: "#aab1bc", ujung: "#8f97a4" });
+  }
+
+  // Demo phone on a small stand, screen toward the shopper.
+  function hpDemo(F, u, vd, z) {
+    const w = .14, vb = vd - .08;
+    return F.blok(u + .03, vb - .04, z, u + w - .03, vd, z + .04, "#c9ced6")
+         + F.bid("#1b1e24", [u, vb, z + .04], [u + w, vb, z + .04], [u + w, vb - .06, z + .3], [u, vb - .06, z + .3])
+         + F.bid("url(#layar)", [u + .014, vb + .002, z + .055], [u + w - .014, vb + .002, z + .055], [u + w - .014, vb - .054, z + .285], [u + .014, vb - .054, z + .285]);
+  }
+
+  function kamera(F, u, vd, z, c) {
+    const tf = F.muka(u + .19, vd, z + .09);
+    return F.blok(u, vd - .16, z, u + .3, vd, z + .18, c)
+         + F.blok(u + .03, vd - .13, z + .18, u + .13, vd - .05, z + .23, c)
+         + `<circle r=".075" fill="#1b1e24" transform="${tf}"/><circle r=".04" fill="#5d6a80" transform="${tf}"/>`;
+  }
+
+  // Double-sided gondola; only the stocked side toward the viewer is filled, the spine hides the other.
+  function gondola(r) {
+    const F = bingkai(r.x, r.y, r.arah), { p: P, l: Lb } = r, vm = Lb / 2, T = .07;
+    const level = [0.12, 0.47, 0.82];
+    const rnd = acak(r.id.charCodeAt(0) * 131 + r.id.charCodeAt(1) * 17);
+    let s = F.blok(0, 0, 0, P, Lb, level[0], DEK);
+    s += F.blok(0, 0, 0, T, Lb, H_RAK, PANEL);
+    s += F.blok(T, vm - .04, level[0], P - T, vm + .04, H_RAK, PUNGGUNG);
+    level.forEach((z, i) => {
+      if (i > 0) s += F.blok(T, vm + .04, z - .035, P - T, Lb - .02, z, r.dicari ? LIS_DICARI : LIS);
+      s += isiRak(F, BARANG[r.isi], rnd, z, T + .08, P - T - .08, Lb - .08, vm + .05);
+    });
+    s += F.blok(P - T, 0, 0, P, Lb, H_RAK, PANEL);
+    // header sign with the rack code
+    const uc = P / 2;
+    s += F.blok(uc - 1.05, vm - .03, H_RAK, uc + 1.05, vm + .03, H_RAK + .44, r.dicari ? PAPAN_DICARI : PAPAN);
+    s += tulis(F.muka(uc, vm + .03, H_RAK + .22), r.id, .34, "#fff", 700);
+    return s;
+  }
+
+  // Wall bay standing against a wall, with its code on a plate above it.
+  function rakDinding(r) {
+    const F = bingkai(r.x, r.y, r.arah), P = r.p, Lb = .45, T = .06, H = 1.5;
+    const rnd = acak(Math.round(r.x * 977 + r.y * 131 + P * 17) + 7);
+    let s = F.blok(0, 0, 0, T, Lb, H, PANEL);
+    s += F.blok(T, 0, 0, P - T, .05, H, { atas: "#c9cfd8", muka: "#c3c9d2", ujung: "#e3e6eb" });
+    [.1, .45, .8, 1.15].forEach((z, i) => {
+      s += i === 0 ? F.blok(T, .05, 0, P - T, Lb, z, DEK) : F.blok(T, .05, z - .035, P - T, Lb - .01, z, LIS);
+      s += isiRak(F, BARANG[r.isi], rnd, z, T + .06, P - T - .06, Lb - .04, .06);
+    });
+    s += F.blok(P - T, 0, 0, P, Lb, H, PANEL);
+    if (r.id) {
+      s += F.blok(P / 2 - .5, 0, H + .1, P / 2 + .5, .04, H + .42, PAPAN);
+      s += tulis(F.muka(P / 2, .04, H + .26), r.id, .26, "#fff", 700);
+    }
+    return s;
+  }
+
+  // TVs on the back wall above a low console with soundbars.
+  function dindingTv(x0, n) {
+    let s = balok(x0, 0, 0, x0 + n * 2.45 - .15, .62, .4, { atas: "#f4f2ed", depan: "#d9d4c9", samping: "#bdb7ab" });
+    for (let i = 0; i < n; i++) {
+      const x = x0 + i * 2.45;
+      s += balok(x, 0, 1, x + 2.3, .07, 1.66, { atas: "#4a4f58", depan: "#1b1e24", samping: "#111317" });
+      s += bidang("url(#layar)", [x + .05, .071, 1.04], [x + 2.25, .071, 1.04], [x + 2.25, .071, 1.62], [x + .05, .071, 1.62]);
+      s += balok(x + .55, .18, .4, x + 1.75, .34, .5, { atas: "#4a4f58", depan: "#22252b", samping: "#16181d" });
+    }
+    return s;
+  }
+
+  function pintuGudang(x0) { // staff door to the stockroom in the back wall
+    return bidang("#c3bcae", [x0, .01, 0], [x0 + 1.3, .01, 0], [x0 + 1.3, .01, 1.62], [x0, .01, 1.62])
+         + bidang("#ebe7df", [x0 + .08, .015, 0], [x0 + 1.22, .015, 0], [x0 + 1.22, .015, 1.55], [x0 + .08, .015, 1.55])
+         + bidang("#8e8676", [x0 + 1.02, .02, .78], [x0 + 1.14, .02, .78], [x0 + 1.14, .02, .84], [x0 + 1.02, .02, .84]);
+  }
+
+  // Glass counter for cameras; the staff member stands behind it.
+  function etalase(e) {
+    const F = bingkai(e.x, e.y, e.arah), { p: P, l: Lb } = e, zb = .52, zt = .96;
+    const tepi = "rgba(255,255,255,.85)";
+    let s = F.blok(0, 0, 0, P, Lb, zb, { atas: "#eef0f3", muka: "#1d2f55", ujung: "#14213d" });
+    let i = 0;
+    for (let u = .25; u + .3 <= P - .2; u += .6) s += kamera(F, u, Lb - .3, zb, i++ % 3 === 1 ? "#c9ccd2" : "#262a31");
+    s += F.bid("rgba(208,229,246,.34)", [0, 0, zt], [P, 0, zt], [P, Lb, zt], [0, Lb, zt]);
+    s += F.bid("rgba(208,229,246,.3)", [0, Lb, zb], [P, Lb, zb], [P, Lb, zt], [0, Lb, zt]);
+    s += F.bid("rgba(186,212,236,.42)", [P, 0, zb], [P, Lb, zb], [P, Lb, zt], [P, 0, zt]);
+    for (const u of [.9, 2.6, 4.1]) // glare on the front pane
+      s += F.bid("rgba(255,255,255,.32)", [u, Lb, zb + .04], [u + .16, Lb, zb + .04], [u + .42, Lb, zt - .04], [u + .26, Lb, zt - .04]);
+    s += F.garis(tepi, .035, [0, Lb, zt], [P, Lb, zt], [P, 0, zt]) + F.garis(tepi, .035, [P, Lb, zb], [P, Lb, zt]);
+    return s;
+  }
+
+  // Demo table: phones on stands in two rows, or open laptops.
+  function meja(m) {
+    const F = bingkai(m.x, m.y, m.arah), { p: P, l: Lb } = m, H = .78;
+    let s = F.blok(.2, .2, 0, P - .2, Lb - .2, H - .06, { atas: "#c9ced6", muka: "#d5d9df", ujung: "#b3bbc7" });
+    s += F.blok(0, 0, H - .06, P, Lb, H, DAUN_MEJA);
+    if (m.isi === "laptop") for (let u = .2; u + .62 <= P - .15; u += .9) s += laptopBuka(F, u, Lb - .12, H);
+    else for (const vd of [Lb * .45, Lb - .14]) for (let u = .22; u + .14 <= P - .2; u += .4) s += hpDemo(F, u, vd, H);
+    return s;
+  }
+
+  // Low promo table inside the door with a pyramid of boxed products.
+  function promo({ x, y }) {
+    const F = bingkai(x, y, "x"), b = { w: .46, h: .3, p: .5, c: "#f1f2f4", pita: "#3f6fb5" };
+    let s = F.blok(0, 0, 0, 1.8, 1.4, .5, { atas: "#fbfaf7", muka: "#1d2f55", ujung: "#14213d" });
+    s += F.blok(.55, .18, .5, 1.25, .24, 1.32, PAPAN) + tulis(F.muka(.9, .24, 1.17), "Promo", .2, "#fff", 600);
+    for (let k = 0; k < 3; k++) s += kemasan(F, b, .17 + k * .5, 1.2, .5);
+    for (let k = 0; k < 2; k++) s += kemasan(F, b, .42 + k * .5, 1.2, .8);
+    return s;
+  }
+
+  // Simple standing figure in screen space, feet at floor point (x, y).
+  let nomorOrang = 0;
+  function orang(x, y, { baju, celana, rambut = "#2b2522", kulit = "#d6a37f", hijab }) {
+    const [X, Y] = iso(x, y, 0), id = `o${nomorOrang++}`;
+    const gr = (n, c) => `<linearGradient id="${id}${n}"><stop offset=".52" stop-color="${c}"/><stop offset=".52" stop-color="${ubah(c, -.25)}"/></linearGradient>`;
+    let s = `<defs>${gr("b", baju)}${gr("c", celana)}</defs>`;
+    s += `<ellipse cx="${X}" cy="${Y}" rx=".34" ry=".17" fill="rgba(20,33,61,.2)"/>`;
+    s += `<rect x="${X - .15}" y="${Y - .84}" width=".3" height=".84" rx=".1" fill="url(#${id}c)"/>`;
+    s += `<rect x="${X - .24}" y="${Y - 1.42}" width=".48" height=".7" rx=".16" fill="url(#${id}b)"/>`;
+    if (hijab) {
+      s += `<circle cx="${X}" cy="${Y - 1.53}" r=".16" fill="${hijab}"/>`;
+      s += `<path d="M${X - .2} ${Y - 1.42}Q${X} ${Y - 1.62} ${X + .2} ${Y - 1.42}L${X + .17} ${Y - 1.3}H${X - .17}Z" fill="${hijab}"/>`;
+      s += `<circle cx="${X - .045}" cy="${Y - 1.52}" r=".085" fill="${kulit}"/>`;
+    } else {
+      s += `<circle cx="${X}" cy="${Y - 1.55}" r=".14" fill="${kulit}"/>`;
+      s += `<path d="M${X - .145} ${Y - 1.54}A.145 .145 0 0 1 ${X + .145} ${Y - 1.54}Q${X} ${Y - 1.6} ${X - .145} ${Y - 1.54}Z" fill="${rambut}"/>`;
+    }
+    return s;
+  }
+
+  function kasir({ x, y, p }) {
+    const x1 = x + p, y0 = y + 1, y1 = y + 2;
+    let s = orang(x + 2.6, y + .5, STAF);
+    s += balok(x + 4.4, y + 1.25, .94, x + 5.2, y + 1.33, 1.42, "#2b2f37");   // POS screen, back side to us
+    s += balok(x, y0, 0, x1, y1, .88, { atas: "#f4f2ed", depan: "#1d2f55", samping: "#14213d" });
+    s += balok(x - .06, y0 - .06, .88, x1 + .06, y1 + .06, .95, { atas: "#fbfaf7", depan: "#d9d4c9", samping: "#bdb7ab" });
+    s += balok(x + 4.72, y + 1.2, .95, x + 4.88, y + 1.36, 1.1, "#3a3f48");    // screen stand
+    s += tulis(tegak(x + p / 2 - .6, y1 + .06, .44), "Kasir", .36, "#fff", 600);
+    return s;
+  }
+
+  function tanaman(x, y) {
+    const [X, Y] = iso(x, y, .4);
+    const daun = [[-.2, -.3, .27, "#2f7a4f"], [.22, -.36, .27, "#2f7a4f"], [0, -.58, .3, "#3d9461"],
+                  [-.12, -.86, .24, "#4fa872"], [.16, -.2, .2, "#3d9461"], [.12, -.74, .2, "#57b07a"]];
+    return balok(x - .22, y - .22, 0, x + .22, y + .22, .4, "#5b6475")
+         + daun.map(([dx, dy, r, c]) => `<circle cx="${X + dx}" cy="${Y + dy}" r="${r}" fill="${c}"/>`).join("");
+  }
+
+  function gerbang(x) { // anti-theft gate pedestal at the entrance
+    return balok(x - .05, 16.75, 0, x + .05, 17.35, 1.15, { atas: "#f4f6f9", depan: "#c9d1dc", samping: "#e3e8ee" });
+  }
+
+  // Painter's order: an object goes first when another lies wholly in front of it along x or y.
+  function urutkan(benda) {
+    const belakang = (a, b) => a.x1 <= b.x0 + 1e-6 || a.y1 <= b.y0 + 1e-6;
+    const hasil = [], sisa = [...benda];
+    while (sisa.length) {
+      const i = sisa.findIndex((a) => !sisa.some((b) => b !== a && belakang(b, a) && !belakang(a, b)));
+      hasil.push(...sisa.splice(Math.max(i, 0), 1));
+    }
+    return hasil;
+  }
+
+  function gambarDiorama() {
+    const { w: L, d: D } = LANTAI, W = DINDING;
+    let s = `<defs>
+      <radialGradient id="bayang"><stop offset=".55" stop-color="#03070f" stop-opacity=".6"/><stop offset="1" stop-color="#03070f" stop-opacity="0"/></radialGradient>
+      <radialGradient id="pendar"><stop offset="0" stop-color="#ff7a33" stop-opacity=".42"/><stop offset="1" stop-color="#ff7a33" stop-opacity="0"/></radialGradient>
+      <linearGradient id="layar" x2="1" y2="1"><stop offset="0" stop-color="#17345f"/><stop offset=".55" stop-color="#2f6fa8"/><stop offset="1" stop-color="#79c6d4"/></linearGradient>
+    </defs>`;
+
+    // soft shadow under the slab
+    const [sx, sy] = iso(L / 2, D / 2, -TEBAL - 1.6);
+    s += `<ellipse cx="${sx}" cy="${sy}" rx="${((L + D) / 2) * K + 0.3}" ry="${(L + D) / 4 - 0.1}" fill="url(#bayang)"/>`;
+
+    // floor slab with tiles
+    s += balok(-W, -W, -TEBAL, L, D, 0, { atas: "#ebe7de", depan: "#b3ab9c", samping: "#958d7e" });
+    for (let i = 1; i < L; i++) s += garis("rgba(20,33,61,.07)", 0.025, [i, 0], [i, D]);
+    for (let j = 1; j < D; j++) s += garis("rgba(20,33,61,.07)", 0.025, [0, j], [L, j]);
+
+    // entrance: green mat and threshold
+    const [p0, p1] = LANTAI.pintu;
+    s += bidang("#2fa184", [p0 + .1, D - 1.5, 0], [p1 - .1, D - 1.5, 0], [p1 - .1, D, 0], [p0 + .1, D, 0]);
+    s += bidang("#26876e", [p0, D, 0], [p1, D, 0], [p1, D, -TEBAL], [p0, D, -TEBAL]);
+    s += tulis(tegak((p0 + p1) / 2, D, -TEBAL / 2), "Pintu masuk", .3, "#fff", 600);
+
+    // walls left standing at the back; the front ones are cut low so the shop stays visible
+    s += balok(-W, -W, 0, 0, D, H_DINDING, { atas: "#d6d0c3", depan: "#c9c2b4", samping: "#e2ded5" });
+    s += bidang("#cdc7bb", [0, 0, 0], [0, D, 0], [0, D, .1], [0, 0, .1]);
+    s += balok(0, -W, 0, L, 0, H_DINDING, { atas: "#d6d0c3", depan: "#f4f2ed", samping: "#bfb8aa" });
+    s += bidang("#dcd6ca", [0, 0, 0], [L, 0, 0], [L, 0, .1], [0, 0, .1]);
+    s += pintuGudang(8.7) + dindingTv(10.6, 4);
+
+    // the searched rack: marked floor and a warm pool of light in front of its stocked face
+    const a2 = RAK.find((r) => r.dicari), t2 = tapak(a2), ke = a2.arah === "x";
+    const [cx, cy] = ke ? [(t2.x0 + t2.x1) / 2, t2.y1 + .6] : [t2.x1 + .6, (t2.y0 + t2.y1) / 2];
+    s += `<ellipse cx="${cx}" cy="${cy}" rx="${ke ? a2.p / 2 + 1.6 : 1.9}" ry="${ke ? 1.9 : a2.p / 2 + 1.6}" fill="url(#pendar)" transform="${datar(0, 0, 0)}"/>`;
+    s += `<rect x="${t2.x0 - .3}" y="${t2.y0 - .3}" width="${t2.x1 - t2.x0 + .6}" height="${t2.y1 - t2.y0 + .6}" rx=".3" fill="rgba(226,97,28,.12)" stroke="#e2611c" stroke-width=".07" transform="${datar(0, 0, 0)}"/>`;
+
+    // walking route from the door, under everything that stands on the floor
+    s += garis("#e2611c", 0.15, ...RUTE.map(([x, y]) => [x, y, 0.01])).replace("/>", ' stroke-dasharray=".4 .28"/>');
+    const [ux, uy] = iso(...RUTE[0]);
+    s += `<circle cx="${ux}" cy="${uy}" r=".24" fill="#e2611c" stroke="#fff" stroke-width=".07"/>`;
+    const [ax, ay] = RUTE[RUTE.length - 1];
+    s += bidang("#e2611c", [ax - .4, ay + .55, .01], [ax, ay - .05, .01], [ax + .4, ay + .55, .01], [ax, ay + .38, .01]);
+
+    // everything standing on the floor, painted back to front
+    const titikKecil = (x, y, r, g) => ({ x0: x - r, y0: y - r, x1: x + r, y1: y + r, g });
+    const benda = [
+      ...RAK_DINDING.map((r) => ({ ...tapak({ ...r, l: .45 }), g: () => rakDinding(r) })),
+      ...RAK.map((r) => ({ ...tapak(r), g: () => gondola(r) })),
+      ...MEJA.map((m) => ({ ...tapak(m), g: () => meja(m) })),
+      { ...tapak(ETALASE), g: () => etalase(ETALASE) },
+      { x0: KASIR.x, y0: KASIR.y, x1: KASIR.x + KASIR.p, y1: KASIR.y + 2, g: () => kasir(KASIR) },
+      { x0: PROMO.x, y0: PROMO.y, x1: PROMO.x + 1.8, y1: PROMO.y + 1.4, g: () => promo(PROMO) },
+      titikKecil(16.7, 14.5, .2, () => orang(16.7, 14.5, STAF)),     // behind the camera counter
+      titikKecil(16.4, 4.4, .2, () => orang(16.4, 4.4, STAF)),       // restocking A4
+      titikKecil(12.9, 8.05, .2, () => orang(12.9, 8.05, { baju: "#3f8f86", celana: "#2b3240", rambut: "#1f1a18" })),
+      titikKecil(4.1, 11.65, .2, () => orang(4.1, 11.65, { baju: "#4f74b8", celana: "#3a3f48", hijab: "#8e6f7c" })),
+      titikKecil(22.4, 11.7, .2, () => orang(22.4, 11.7, { baju: "#c9ccd2", celana: "#3a4256" })),
+      titikKecil(7.6, 17.1, .22, () => tanaman(7.6, 17.1)),
+      titikKecil(23.1, 16.9, .22, () => tanaman(23.1, 16.9)),
+      ...[p0 + .2, p1 - .2].map((x) => ({ x0: x - .05, y0: 16.75, x1: x + .05, y1: 17.35, g: () => gerbang(x) })),
+    ];
+    s += urutkan(benda).map((b) => b.g()).join("");
+
+    // low cut of the front walls
+    const potong = { atas: "#d6d0c3", depan: "#cdc6b8", samping: "#b9b2a4" };
+    s += balok(L - W, 0, 0, L, D - W, .3, potong);
+    s += balok(0, D - W, 0, p0, D, .3, potong) + balok(p1, D - W, 0, L, D, .3, potong);
+
+    // pin above the A2 header sign
+    const pin = [(t2.x0 + t2.x1) / 2, (t2.y0 + t2.y1) / 2, H_RAK + .44 + .14];
+    const [px, py] = iso(...pin), R = 0.95;
+    s += `<g transform="translate(${px} ${py})">
+            <path d="M0 0C-.45-.75-${R}-1.25-${R}-1.95A${R} ${R} 0 1 1 ${R}-1.95C${R}-1.25 .45-.75 0 0Z" fill="#e2611c" stroke="#fffefb" stroke-width=".1" stroke-linejoin="round"/>
+            <circle cx="0" cy="-1.95" r=".4" fill="#fffefb"/>
+          </g>`;
+
+    // fit the SVG to its drawing and place it so floor corner (0,0) sits at (TX, TY)
+    const svg = document.getElementById("diorama");
+    const vb = { x: -D * K - 1.5, y: -4.5, w: (L + D) * K + 3, h: (L + D) / 2 + 4.5 + TEBAL + 2.5 };
+    svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+    Object.assign(svg.style, { left: `${TX + vb.x * C}mm`, top: `${TY + vb.y * C}mm`, width: `${vb.w * C}mm`, height: `${vb.h * C}mm` });
+    svg.innerHTML = s;
+
+    // callout card points at the pin head
+    const [kx, ky] = kePoster(...pin);
+    const callout = document.getElementById("callout");
+    callout.style.left = `${kx + R * C + 6}mm`;
+    callout.style.top = `${ky - 1.95 * C}mm`;
+  }
+
+  /* Institution logo: shown once img/logo-polinema.png exists, otherwise the marker stays. */
+  const logoSiap = new Promise((selesai) => {
+    const img = new Image();
+    img.onload = () => {
+      img.className = "logo-inst";
+      img.alt = "Logo Politeknik Negeri Malang";
+      document.querySelector("[data-logo]").replaceWith(img);
+      selesai();
+    };
+    img.onerror = selesai;
+    img.src = "img/logo-polinema.png";
+  });
+
+  gambarQr();
+  gambarDiorama();
+  lucide.createIcons();
+  Promise.all([logoSiap, document.fonts.ready]).then(() => { document.body.dataset.siap = "1"; });
+</script>
+</body>
+</html>

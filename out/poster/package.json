@@ -1,0 +1,12 @@
+{
+  "name": "sortik-poster",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "shots": "node shots.mjs",
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

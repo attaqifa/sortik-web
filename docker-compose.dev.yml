@@ -32,6 +32,7 @@ services:
       DB_HOST: db
       DB_PORT: "5432"
       DB_SSLMODE: disable
+      RESET_APP_URL: http://localhost:8081
     ports:
       - "127.0.0.1:8081:10000"
     volumes:
