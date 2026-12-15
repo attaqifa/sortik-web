@@ -32,4 +32,5 @@ node_modules/
 
 # Hasil ekspor lokal (PDF dokumentasi, dll)
 output/
+out/
 CLAUDE.md
