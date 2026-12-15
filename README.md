@@ -11,7 +11,7 @@ Aplikasi web toko elektronik untuk mengelola katalog, lokasi rak, pesanan, dan k
 ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
 ![Tanpa framework](https://img.shields.io/badge/framework-none-2563EB)
 
-[Fitur](#fitur) · [Memulai](#memulai) · [Alur Pesanan](#alur-pesanan) · [Struktur Proyek](#struktur-proyek) · [Keamanan](#keamanan) · [Deployment](#deployment) · [Roadmap](#roadmap)
+[Fitur](#fitur) · [Teknologi](#teknologi) · [Alur Pesanan](#alur-pesanan) · [Struktur Proyek](#struktur-proyek) · [Keamanan](#keamanan) · [Hosting & Pengembangan Lokal](#hosting--pengembangan-lokal) · [Roadmap](#roadmap)
 
 </div>
 
@@ -54,105 +54,13 @@ menyimpan data apa pun, sehingga akun dan pesanan yang sama dapat dibuka dari pe
 | Basis data | PostgreSQL (PDO, prepared statement) |
 | Ikon | [Lucide](https://lucide.dev), disimpan lokal |
 
-## Memulai
+## Hosting & Pengembangan Lokal
 
-### Prasyarat
+Aplikasi ini sudah di-hosting dan dirancang untuk dijalankan melalui `Dockerfile` (Apache + `mod_php`) dengan basis data PostgreSQL.
 
-- PHP 8.3 dengan ekstensi `pdo_pgsql`, `pgsql`, dan `fileinfo`
-- PostgreSQL
-
-Tidak membutuhkan Docker, Composer, atau Node.js untuk menjalankan aplikasi.
-
-### Instalasi
-
-1. Buat database, misalnya `sortik_dev`.
-2. Jalankan berkas SQL berurutan pada database tersebut:
-
-   ```bash
-   psql -d sortik_dev -f backend/db/skema.sql
-   psql -d sortik_dev -f backend/db/seed.sql
-   ```
-
-   Bisa juga lewat Query Tool di pgAdmin.
-
-3. Salin konfigurasi dan isi kata sandi database:
-
-   ```bash
-   cp .env.example .env
-   ```
-
-   ```env
-   DB_HOST=127.0.0.1
-   DB_PORT=5432
-   DB_NAME=sortik_dev
-   DB_USER=postgres
-   DB_PASS=
-   ```
-
-4. Jalankan server dari akar repo:
-
-   ```bash
-   php -S 127.0.0.1:8080 -t public backend/dev-router.php
-   ```
-
-5. Buka <http://127.0.0.1:8080/>.
-
-### Alternatif: Docker Compose
-
-`docker-compose.yml` menjalankan PostgreSQL, aplikasi (Apache + mod_php), dan Cloudflare Tunnel (opsional).
-
-1. Salin `.env.example` ke `.env` dan isi `DB_NAME`, `DB_USER`, `DB_PASS`. `DB_HOST` diatur otomatis ke `db`.
-2. Jalankan database dan aplikasi saja (tanpa tunnel):
-
-   ```bash
-   docker compose up -d db app
-   ```
-
-   Skema dibuat otomatis saat volume database pertama kali dibuat.
-
-3. Isi data contoh bila perlu (hanya untuk pengembangan, karena kata sandi akun contoh tercantum di README ini):
-
-   ```bash
-   docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < backend/db/seed.sql
-   ```
-
-4. Buka <http://127.0.0.1:8080/>.
-
-Untuk membuka aplikasi ke internet, isi `TUNNEL_TOKEN` dan `PROXY_TEPERCAYA=1` di `.env`, lalu jalankan
-`docker compose up -d`. Jangan isi data contoh pada instalasi yang dapat diakses publik; buat akun admin
-sendiri dan hapus akun contoh.
-
-### Reset kata sandi lewat email
-
-1. Tambahkan domain pengirim di Resend dan verifikasi lewat DNS. Matikan **Click Tracking** pada domain itu agar tautan reset dikirim langsung. [Panduan domain Resend](https://resend.com/docs/dashboard/domains/introduction)
-2. Buat API key dengan izin **Sending access**. Simpan di `.env` untuk Docker atau pengembangan lokal, atau di pengaturan environment layanan hosting. [Panduan API key Resend](https://resend.com/docs/dashboard/api-keys/introduction)
-
-   ```env
-   RESET_APP_URL=https://sortik.example.com
-   RESET_EMAIL_FROM=Sortik <reset@notifikasi.example.com>
-   RESEND_API_KEY=
-   ```
-
-   Ganti alamat contoh dengan URL aplikasi dan alamat dari domain pengirim terverifikasi. Untuk produksi, pakai URL publik HTTPS tanpa path. Untuk PHP lokal, pakai `http://127.0.0.1:8080`. Docker pengembangan otomatis memakai `http://localhost:8081` supaya tautan membuka aplikasi pengembangan.
-3. Untuk database yang dibuat sebelum fitur reset, jalankan `backend/db/migrasi/2026-12-01-lupa-sandi.sql`. Database baru sudah mendapat kolom reset dari skema awal. Fitur ini memerlukan ekstensi PHP `curl` yang tersedia di image Docker.
-4. Muat ulang konfigurasi aplikasi. Untuk Docker pengembangan, jalankan `docker compose -f docker-compose.dev.yml up -d app`. Untuk Docker produksi, jalankan `docker compose up -d app` di server produksi.
-5. Daftarkan akun uji Sortik dengan alamat email yang bisa kamu buka, lalu pilih **Lupa kata sandi?** di halaman masuk. Buka tautan dari email, buat kata sandi baru, lalu coba masuk. Jika email belum tiba, periksa folder spam dan status pengiriman di dasbor Resend.
-
-Untuk uji coba sebelum punya domain, gunakan `RESET_EMAIL_FROM=onboarding@resend.dev` dan daftarkan akun Sortik dengan email yang sama dengan akun Resend. Pengirim uji ini hanya bisa mengirim ke alamat tersebut. [Batas pengirim uji Resend](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain)
-
-Saat akun aktif meminta reset, server membuat token acak dan menyimpan hash-nya di PostgreSQL. Resend mengirim token asli di tautan yang berlaku 30 menit. Setelah pengguna menyimpan kata sandi baru, server menonaktifkan token dan sesi login lama. Formulir permintaan memberi respons yang sama untuk alamat terdaftar dan tidak terdaftar.
-
-### Akun awal
-
-Dibuat oleh `seed.sql`. Kata sandi semua akun: `Sortik#2026`.
-
-| Peran | Email |
-|---|---|
-| Admin | `admin@sortik.id` |
-| Staff | `staff@sortik.id` |
-| Pembeli | `budi@sortik.id`, `sari@sortik.id` |
-
-> Ganti kata sandi dan hapus akun contoh sebelum dipakai di server sungguhan.
+- **Konfigurasi Hosting**: Variabel lingkungan (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`, `DB_SSLMODE`, `PROXY_TEPERCAYA`, serta `RESET_*` dan `RESEND_API_KEY` untuk fitur reset kata sandi via email) diatur langsung pada dashboard layanan hosting dengan acuan `.env.example`.
+- **Cron Kedaluwarsa**: Jadwalkan `backend/cron/batal_kedaluwarsa.php` setiap jam agar pesanan yang belum dibayar lebih dari 2 hari dibatalkan otomatis.
+- **Pengembangan Lokal (Opsional)**: Untuk menjalankan di komputer lokal, salin `.env.example` menjadi `.env`, lalu jalankan stack Docker (`docker compose up -d db app`) atau PHP 8.3 + PostgreSQL dengan skema di `backend/db/skema.sql` (dan `backend/db/seed.sql` jika membutuhkan data contoh).
 
 ## Alur Pesanan
 
@@ -205,43 +113,6 @@ Checkout ──► stok dicadangkan ──► konfirmasi bayar ──► Menungg
 - Unggahan divalidasi dari isi berkas (JPG, PNG, WebP, maks. 2 MB) dan disimpan di tabel `berkas` PostgreSQL.
   Bukti transfer hanya dapat dibuka pemiliknya, staff, dan admin.
 - Hanya `public/` yang disajikan; `backend/`, `.env`, dan `.git/` berada di luarnya.
-
-## Pengujian
-
-Tes balapan stok mengirim checkout serentak pada produk berstok kecil dan memastikan stok tidak pernah
-negatif atau terjual ganda. Tes ini membuat akun uji (`@sortik.test`), jadi jalankan hanya pada database
-pengembangan:
-
-```bash
-node backend/tests/balapan-stok.cjs http://127.0.0.1:8080
-```
-
-## Deployment
-
-**Docker (Render):** `Dockerfile` memakai Apache + mod_php (`docker/sortik.conf`), bukan `php -S`.
-Isi variabel `DB_*` dan `DB_SSLMODE=require` di dashboard, serta `PROXY_TEPERCAYA` (jumlah proxy di depan
-aplikasi) agar pembatas login dan pendaftaran membaca IP asli pengunjung, bukan IP proxy.
-
-**VPS** — susunan yang disarankan di server Linux:
-
-- Nginx menyajikan `public/` dan meneruskan `/api/` ke `backend/public/index.php` lewat PHP-FPM.
-- `.env` berada di luar folder web dengan hak akses terbatas; gunakan user database khusus, bukan `postgres`.
-- Unggahan dan sesi disimpan di PostgreSQL, jadi server tidak perlu folder tulis untuk berkas.
-- Aktifkan HTTPS.
-- Jadwalkan pembatalan pesanan kedaluwarsa:
-
-  ```cron
-  0 * * * * php /var/www/sortik/backend/cron/batal_kedaluwarsa.php
-  ```
-
-## Pemecahan Masalah
-
-| Gejala | Solusi |
-|---|---|
-| `php` tidak dikenali | Tambahkan PHP ke `PATH`, lalu buka terminal baru. |
-| Halaman tidak ditemukan | Jalankan server dengan `-t public`, bukan `-t .`. |
-| "Data gagal dimuat" | Periksa `.env` dan pastikan PostgreSQL berjalan; lihat log di terminal server. |
-| Tidak bisa masuk | Pastikan `seed.sql` sudah dijalankan; tunggu 60 detik bila terkena pembatas. |
 
 ## Roadmap
 
