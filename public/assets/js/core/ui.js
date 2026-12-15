@@ -106,12 +106,12 @@ const fotoHTML = (p) => {
 
 /* tag lokasi rak bermotif petak denah — kartu produk, keranjang, detail & antrean pesanan.
    <mark>, bukan <span>: aturan ".row span" dkk. tidak ikut menimpa gayanya */
-const tagRak = (kode) => {
+const tagRak = (kode, tanpaIkon) => {
   /* satu baris ringkas: "Rak A1 · Lt 2"; nama lantai lengkap ada di title */
   const i = lantaiDari(kode);
   const lantai = i >= 0 && db.rak.lantai.length > 1 ? db.rak.lantai[i].nama : "";
   const singkat = lantai.replace(/^lantai\s*/i, "Lt ");
-  return `<mark class="rakmini" title="Lokasi di denah toko: Rak ${esc(labelRak(kode))}"><i aria-hidden="true"></i><span>Rak ${esc(kode)}</span>${lantai ? `<small>${esc(singkat)}</small>` : ""}</mark>`;
+  return `<mark class="rakmini${tanpaIkon ? " tanpa-ikon" : ""}" title="Lokasi di denah toko: Rak ${esc(labelRak(kode))}">${tanpaIkon ? "" : `<i aria-hidden="true"></i>`}<span>Rak ${esc(kode)}</span>${lantai ? `<small>${esc(singkat)}</small>` : ""}</mark>`;
 };
 
 const kartu = (p) => `<div class="kartu"><a class="pcard${p.stok ? "" : " habis"}" href="produk.html?id=${p.id}">
@@ -120,7 +120,7 @@ const kartu = (p) => `<div class="kartu"><a class="pcard${p.stok ? "" : " habis"
     <span class="pcat">${esc(kat(p))}</span>
     <h3>${esc(p.nama)}</h3>
     <b>${rp(hargaJual(p))}${p.diskon ? `<s class="hargalama">${rp(p.harga)}</s>` : ""}</b>
-    <span class="pstok${p.stok ? "" : " habis"}">${p.stok ? `Stok ${p.stok}${p.rak ? tagRak(p.rak) : ""}` : "Stok habis"}</span>
+    <span class="pstok${p.stok ? "" : " habis"}">${p.stok ? `Stok ${p.stok}${p.rak ? tagRak(p.rak, true) : ""}` : "Stok habis"}</span>
   </div>
 </a>${p.stok ? `<button class="kartu-beli" type="button" data-beli="${p.id}" aria-label="Tambah ${esc(p.nama)} ke keranjang" title="Tambah ke keranjang"><span class="ikon" data-lucide="shopping-cart"></span></button>` : ""}</div>`;
 

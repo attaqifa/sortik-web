@@ -507,6 +507,7 @@ span.parea { cursor: default; }
 /* sudut 6px (bukan pil) & ikon petak kecil = rak di denah, bukan sekadar label */
 /* label rak = stiker gudang: oranye sinyal, huruf mono — penanda khas SORTIK */
 .rakmini { display: inline-flex; align-items: center; gap: 5px; padding: 1px 7px 1px 5px; font-family: var(--mono); font-size: var(--fs-1); font-weight: 600; letter-spacing: .02em; line-height: 1.6; color: var(--aksen-tua); background: var(--aksen-isi); border: 1px solid var(--aksen-garis); border-radius: var(--r-xs); white-space: nowrap; }
+.rakmini.tanpa-ikon { padding-left: 7px; }
 .rakmini i { width: 11px; height: 11px; flex: none; border: 1px solid currentColor; border-radius: 2px; opacity: .75;
   background-image: linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px);
   background-size: 4.5px 4.5px; background-position: -1px -1px; }
