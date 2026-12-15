@@ -93,7 +93,7 @@ function letak(p) {
     h.n++;
   });
   const banyakLantai = db.rak.lantai.length > 1;
-  isi("letakKet", `Rak <mark class="rakmini"><i aria-hidden="true"></i>${esc(p.rak)}</mark> ditandai di denah${banyakLantai ? ` ${esc(db.rak.lantai[lantai].nama)}` : ""}. Garis hijau adalah pintu masuk.
+  isi("letakKet", `Rak <mark class="rakmini">${esc(p.rak)}</mark> ditandai di denah${banyakLantai ? ` ${esc(db.rak.lantai[lantai].nama)}` : ""}. Garis hijau adalah pintu masuk.
     <a href="cari.html?rak=${encodeURIComponent(p.rak)}">Barang lain di rak ini</a>`);
   /* cell size fits the card width so phones never scroll the map sideways */
   const lebar = el("letak").clientWidth || 600;
